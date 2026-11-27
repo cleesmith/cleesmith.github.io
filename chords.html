@@ -1,16 +1,16 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Chords 003.61 — HTML chord synth</title>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Chords">
-<meta name="theme-color" content="#241a14">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Play chords, record loops and export MIDI or WAV.">
+  <title>Chords — Slip the Trap</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js"></script>
 <style>
-:root{
+.synth{
   --shell-hi:#F7F3EC;
   --shell:#EDE6DB;
   --shell-lo:#DDD2C2;
@@ -35,17 +35,17 @@
   --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
+.synth *{box-sizing:border-box;margin:0;padding:0}
 /* Nothing on this page is text to be selected, and any browser gesture during
    play is an interruption: no callouts, no double-tap zoom, no rubber-banding. */
-html,body{
+.synth{
   -webkit-user-select:none;user-select:none;
   -webkit-touch-callout:none;
   overscroll-behavior:none;touch-action:manipulation;
 }
 .pads,.pad,.well{touch-action:none}
-html,body{height:100%}
-body{
+
+.synth{
   font-family:var(--font-ui);
   overflow-x:hidden;max-width:100%;
   background:
@@ -101,7 +101,7 @@ body{
 }
 
 /* brand block */
-.brand{
+.synth-brand{
   position:absolute;top:-16px;left:2px;z-index:2;pointer-events:none;
   display:flex;align-items:baseline;gap:5px;
 }
@@ -405,7 +405,7 @@ button:focus-visible,.well:focus-visible,.cell:focus-visible{outline:2px solid v
 }
 
 @media (max-width:760px){
-  body{padding:12px 10px 36px;gap:14px}
+  .synth{padding:12px 10px 36px;gap:14px}
   .face{
     grid-template-columns:128px minmax(0,1fr);
     grid-template-areas:
@@ -413,7 +413,7 @@ button:focus-visible,.well:focus-visible,.cell:focus-visible{outline:2px solid v
       "stick pads";
     padding:0;gap:10px 10px;
   }
-  .brand{top:-14px;left:1px}
+  .synth-brand{top:-14px;left:1px}
     .logo{font-size:7px}
   .screen{min-height:104px}
   .top{max-width:none}
@@ -460,12 +460,35 @@ button:focus-visible,.well:focus-visible,.cell:focus-visible{outline:2px solid v
   .face{padding:0;gap:10px}
 }
 @media (prefers-reduced-motion:reduce){
-  *{transition:none!important}
+  .synth *{transition:none!important}
 }
+
+.synth { min-height: 0; margin-bottom: 2.5rem; border-radius: .2rem; }
+.synth:has(#power:not([style*="none"])) { padding: 0; background: transparent; }
+#power { position: static; width: 100%; min-height: 20rem; padding: 2rem 1rem;
+  background: #2d3c33; border: 1px solid #435348; border-radius: .2rem; }
+#power h1 { margin: 0; font: normal clamp(3rem,7vw,6rem)/1 Georgia, serif;
+  letter-spacing: -.055em; color: #f8f2e6; text-transform: none; }
+#power p { font: 1rem/1.5 var(--font-ui); color: #e5e4d9; }
+#power:not([style*="none"]) ~ * { display: none; }
+.synth .panel h2 { margin: 0 0 10px; }
 </style>
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
+<!-- NAVBAR:START -->
+<header class="page mast">
+  <a class="site-brand" href="index.html"><span class="mark" aria-hidden="true"></span>Slip the Trap</a>
+  <nav class="nav" aria-label="Main">
+    <a href="art.html">Art</a>
+    <a href="literature.html">Literature</a>
+    <a href="technology.html">Technology</a>
+    <a href="about.html">About</a>
+  </nav>
+  <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Dark mode" hidden><span aria-hidden="true"></span></button>
+</header>
+<!-- NAVBAR:END -->
+<main id="main" class="page instrument-page"><div class="synth">
 <div id="power">
   <h1>Chords</h1>
   <button id="powerBtn" aria-label="Power on">
@@ -479,7 +502,7 @@ button:focus-visible,.well:focus-visible,.cell:focus-visible{outline:2px solid v
 <div class="device">
   <div class="face">
 
-    <div class="brand">
+    <div class="synth-brand">
       <div class="logo">Chords<span class="ver">003.61</span></div>
     </div>
 
@@ -3819,6 +3842,7 @@ function initKeys(){
     else setStick(0,0);
   };
   window.addEventListener("keydown", e=>{
+    if (e.target.closest?.(".mast, .foot, .skip")) return;
     if(e.repeat) return;
     const t = e.target;
     if(t && (t.tagName==="INPUT" || t.tagName==="TEXTAREA" || t.isContentEditable)) return;
@@ -4662,5 +4686,20 @@ document.addEventListener("touchmove", e=>{
 
 })();
 </script>
+</div></main>
+<!-- FOOTER:START -->
+<footer class="page foot">
+  <strong>Elsewhere at Slip the Trap</strong>
+  <nav aria-label="More places to explore">
+    <a target="_blank" rel="noopener" href="https://everythingebooks.org/">EverythingEbooks</a>
+    <a target="_blank" rel="noopener" href="chords.html">Chords</a>
+    <a target="_blank" rel="noopener" href="tarot_taropian_songs.html">Taropian Songs Tarot</a>
+    <a target="_blank" rel="noopener" href="photo.html">Photo Booth</a>
+    <a target="_blank" rel="noopener" href="tarot_rws.html">RWS Tarot</a>
+    <a target="_blank" rel="noopener" href="https://www.youtube.com/@slipthetrap">YouTube</a>
+    <a target="_blank" rel="noopener" href="shop.html">Shop</a>
+  </nav>
+</footer>
+<!-- FOOTER:END -->
 </body>
 </html>

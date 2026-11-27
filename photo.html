@@ -1,33 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
-    <title>Better Photo Booth</title>
-    <style>
-        * { box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #1a1a1a; color: #fff; margin: 0; padding: 10px; }
-        .camera-container { border-radius: 8px; overflow: hidden; background: #000; display: inline-block; max-width: 100%; }
-        video { display: block; width: 100%; max-width: 100%; border-radius: 8px; }
-        canvas { display: none; }
-        .controls { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
-        button { background: #333; color: #fff; border: none; padding: 8px 14px; font-size: 12px; font-weight: 500; border-radius: 6px; cursor: pointer; }
-        button:hover { background: #444; }
-        #snap { background: #30d158; }
-        #snap:hover { background: #28c04d; }
-        .preview { margin-top: 10px; display: none; }
-        .preview img { max-width: 100%; border-radius: 8px; border: 2px solid #30d158; }
-        .preview.show { display: block; }
-        #status { color: #666; font-size: 11px; margin-top: 6px; }
-        .mirror { transform: scaleX(-1); }
-        .portrait video { aspect-ratio: 3/4; object-fit: cover; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Take, mirror, and download a photo.">
+  <title>Photo Booth — Slip the Trap</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js"></script>
 </head>
 <body>
-    <div class="camera-container" id="cameraContainer">
+<a class="skip" href="#main">Skip to content</a>
+<!-- NAVBAR:START -->
+<header class="page mast">
+  <a class="site-brand" href="index.html"><span class="mark" aria-hidden="true"></span>Slip the Trap</a>
+  <nav class="nav" aria-label="Main">
+    <a href="art.html">Art</a>
+    <a href="literature.html">Literature</a>
+    <a href="technology.html">Technology</a>
+    <a href="about.html">About</a>
+  </nav>
+  <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Dark mode" hidden><span aria-hidden="true"></span></button>
+</header>
+<!-- NAVBAR:END -->
+<main id="main" class="photo-booth" aria-label="Photo Booth">
+<div class="camera-container" id="cameraContainer">
         <video id="video" autoplay playsinline></video>
         <canvas id="canvas"></canvas>
     </div>
@@ -36,10 +34,10 @@
         <button id="snap">Take Photo</button>
         <button id="toggleMirror">Mirror: Off</button>
         <button id="toggleOrientation">Landscape</button>
-        <small style="font-size:9px; margin-top:10px;"><em>&nbsp;&nbsp;&nbsp;released: Mon Feb 16, 2026</em></small>
+        <small class="release"><em>Released Mon Feb 16, 2026</em></small>
     </div>
     
-    <p id="status">Starting camera...</p>
+    <p id="status" role="status">Starting camera...</p>
     
     <div class="preview" id="preview">
         <img id="photo" alt="Captured photo">
@@ -78,6 +76,7 @@ async function startCamera() {
 }
 
 function takePhoto() {
+    if (!video.videoWidth || !video.videoHeight) return;
     const vw = video.videoWidth;
     const vh = video.videoHeight;
     
@@ -198,6 +197,7 @@ document.getElementById('toggleMirror').onclick = toggleMirror;
 document.getElementById('toggleOrientation').onclick = toggleOrientation;
 
 document.onkeydown = e => {
+    if (e.target.closest?.('a, button') && e.code === 'Space') return;
     if (e.code === 'Space') { e.preventDefault(); takePhoto(); }
     if (e.code === 'KeyD' && preview.classList.contains('show')) downloadPhoto();
     if (e.code === 'KeyR' && preview.classList.contains('show')) retake();
@@ -224,5 +224,20 @@ if (SpeechRecognition) {
     recognition.start();
 }
 </script>
+</main>
+<!-- FOOTER:START -->
+<footer class="page foot">
+  <strong>Elsewhere at Slip the Trap</strong>
+  <nav aria-label="More places to explore">
+    <a target="_blank" rel="noopener" href="https://everythingebooks.org/">EverythingEbooks</a>
+    <a target="_blank" rel="noopener" href="chords.html">Chords</a>
+    <a target="_blank" rel="noopener" href="tarot_taropian_songs.html">Taropian Songs Tarot</a>
+    <a target="_blank" rel="noopener" href="photo.html">Photo Booth</a>
+    <a target="_blank" rel="noopener" href="tarot_rws.html">RWS Tarot</a>
+    <a target="_blank" rel="noopener" href="https://www.youtube.com/@slipthetrap">YouTube</a>
+    <a target="_blank" rel="noopener" href="shop.html">Shop</a>
+  </nav>
+</footer>
+<!-- FOOTER:END -->
 </body>
 </html>

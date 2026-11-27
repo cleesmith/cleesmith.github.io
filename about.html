@@ -1,71 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="About — Slip the Trap. Tucked behind a nom de plume.">
-<title>About &mdash; Slip the Trap</title>
-
-<!-- Fonts: the ONLY external request on the page.
-     Delete these 3 lines for zero external requests (falls back to system fonts). -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="css/style.css">
-<script>
-(function(){var t=null;try{t=localStorage.getItem("stt-theme")}catch(e){}
-if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
-document.documentElement.setAttribute("data-theme",t);
-document.documentElement.classList.add("js");})();</script>
-<script defer src="js/main.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="About — Slip the Trap. Tucked behind a nom de plume.">
+  <title>About — Slip the Trap</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js"></script>
 </head>
 <body>
-
-<!-- ============ NAV ============ -->
+<a class="skip" href="#main">Skip to content</a>
 <!-- NAVBAR:START -->
-<!--
-  nav-link hover colors (defined in css/style.css):
-    h-amber  h-coral  h-violet  h-teal  h-green  h-blue  h-rose  h-slate
--->
-<nav class="nav">
-  <a class="brand" href="index.html">
-    <span class="brand-name">Slip the Trap</span>
-  </a>
-  <div class="nav-links">
-    <a class="nav-link h-amber nav-home" href="index.html" title="Home">Home</a>
-    <a class="nav-link h-blue" href="chords.html" target="_blank" rel="noopener" title="Chords — internet chord synth">Chords</a>
-    <a class="nav-link h-coral" href="tarot_taropian_songs.html" target="_blank" rel="noopener" title="Taropian Songs Tarot — horseshoe spread reading">Taropian Songs</a>
-    <a class="nav-link h-violet" href="tarot_rws.html" target="_blank" rel="noopener" title="Rider-Waite-Smith Tarot — horseshoe spread reading">RWS</a>
-    <a class="nav-link h-teal" href="http://www.youtube.com/@slipthetrap" target="_blank" rel="noopener" title="YouTube">YouTube</a>
-    <button class="theme-toggle" title="Toggle light / dark" aria-label="Toggle light or dark mode">&#127769;</button>
-  </div>
-</nav>
+<header class="page mast">
+  <a class="site-brand" href="index.html"><span class="mark" aria-hidden="true"></span>Slip the Trap</a>
+  <nav class="nav" aria-label="Main">
+    <a href="art.html">Art</a>
+    <a href="literature.html">Literature</a>
+    <a href="technology.html">Technology</a>
+    <a href="about.html">About</a>
+  </nav>
+  <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Dark mode" hidden><span aria-hidden="true"></span></button>
+</header>
 <!-- NAVBAR:END -->
-
-<!-- ============ HERO ============ -->
+<main id="main" class="page editorial">
 <header class="wrap hero">
-  <div class="badge"><span class="dot bg-coral"></span> tucked behind a nom de plume</div>
-  <h1 class="hero-title" style="font-size: clamp(44px, 6vw, 80px); line-height: 1.02;">about <em style="color: var(--coral);">Slip the Trap</em><span style="color: var(--coral);">.</span></h1>
+  <div class="signature eyebrow">tucked behind a nom de plume</div>
+  <h1 class="hero-title">about <em>Slip the Trap</em><span>.</span></h1>
 </header>
 
 <!-- ============ GADABOUT ============ -->
 <section class="wrap">
-  <div class="block block-card reveal">
+  <div class="block block-card">
     <div class="block-side">
-      <div class="card-icon" style="background: var(--teal-soft);">&#129517;</div>
       <h2 class="block-title">Gadabout</h2>
       <span class="tag tag-teal">Almost in the now.</span>
     </div>
     <div class="block-body">
       <p><em>As seen on TV</em></p>
-      <div class="hero-actions" style="animation: none;">
-        <a class="pill pill-teal" href="http://www.youtube.com/c/SliptheTrap/" target="_blank" rel="noopener" title="YouTube">&#9654; YouTube &rarr;</a>
+      <div class="hero-actions">
+        <a class="pill pill-teal" href="https://www.youtube.com/@slipthetrap" target="_blank" rel="noopener" title="YouTube">YouTube</a>
       </div>
       <p><em>Less seen</em>, but I do show art on</p>
-      <div class="hero-actions" style="animation: none;">
-        <a class="pill pill-coral" href="https://instagram.com/slip_the_trap/" target="_blank" rel="noopener" title="Instagram">Instagram &rarr;</a>
-        <a class="pill pill-violet" href="https://www.facebook.com/slipthetrap" target="_blank" rel="noopener" title="Facebook">Facebook &rarr;</a>
+      <div class="hero-actions">
+        <a class="pill pill-coral" href="https://instagram.com/slip_the_trap/" target="_blank" rel="noopener" title="Instagram">Instagram</a>
+        <a class="pill pill-violet" href="https://www.facebook.com/slipthetrap" target="_blank" rel="noopener" title="Facebook">Facebook</a>
       </div>
     </div>
   </div>
@@ -73,9 +53,8 @@ document.documentElement.classList.add("js");})();</script>
 
 <!-- ============ FROM FLOTSAM TO JETSAM ============ -->
 <section class="wrap section">
-  <div class="block block-tint reveal">
+  <div class="block block-tint">
     <div class="block-side">
-      <div class="card-icon" style="background: var(--coral-soft);">&#127769;</div>
       <h2 class="block-title">From Flotsam To Jetsam</h2>
       <span class="tag tag-coral">a birth story</span>
     </div>
@@ -89,8 +68,8 @@ document.documentElement.classList.add("js");})();</script>
 
 <!-- ============ HIGHLIGHTS ============ -->
 <section class="wrap section">
-  <div class="block block-card reveal" style="display: block;">
-    <h2 class="block-title" style="margin-bottom: 24px;">Life's highlights &amp; speed bumps</h2>
+  <div class="block block-card">
+    <h2 class="block-title">Life's highlights &amp; speed bumps</h2>
     <div class="chips">
       <span class="chip">birth</span>
       <span class="chip">parents</span>
@@ -124,51 +103,31 @@ document.documentElement.classList.add("js");})();</script>
       <span class="chip">audio</span>
       <span class="chip">writing</span>
       <span class="chip">artificial intelligence (AI)</span>
-      <span class="chip" style="border: none; background: none; color: var(--muted);">&hellip;</span>
+      <span class="chip">&hellip;</span>
     </div>
-    <p style="margin: 26px 0 0; font-size: 16.5px; line-height: 1.65; color: var(--muted); font-style: italic; max-width: 74ch; text-wrap: pretty;">None of the above is all that special, but definitely unique in the ways it all flowed into and out of each other. Perhaps such <strong style="color: var(--ink);">moments in a life</strong> are best shared through stories, even if blended into fiction.</p>
+    <p>None of the above is all that special, but definitely unique in the ways it all flowed into and out of each other. Perhaps such <strong>moments in a life</strong> are best shared through stories, even if blended into fiction.</p>
   </div>
 </section>
 
 <!-- ============ QUOTE ============ -->
-<section class="quote reveal">
-  <div class="quote-mark" style="color: var(--coral);">&#10022;</div>
-  <blockquote style="font-size: clamp(20px, 2.6vw, 30px); line-height: 1.4;">"All I say is by way of discourse, and nothing by way of advice. I should not speak so boldly if it were my due to be believed."</blockquote>
+<section class="quote">
+  <blockquote>"All I say is by way of discourse, and nothing by way of advice. I should not speak so boldly if it were my due to be believed."</blockquote>
   <p class="quote-by">Michel de Montaigne</p>
 </section>
-
-<!-- ============ FOOTER ============ -->
+</main>
 <!-- FOOTER:START -->
-<footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <a href="about.html" title="About">Slip the Trap</a>
-      <span>2017&ndash;2026 &#9728;&#65039; &middot; sharing through art, literature &amp; technology</span>
-    </div>
-    <div class="footer-cols">
-      <div class="footer-col">
-        <h4>Explore</h4>
-        <a href="index.html" title="Home">Home</a>
-        <a href="art.html">Art</a>
-        <a href="literature.html">Literature</a>
-        <a href="technology.html">Technology</a>
-      </div>
-      <div class="footer-col">
-        <h4>Tarot</h4>
-        <a href="tarot_taropian_songs.html" target="_blank" rel="noopener" title="Taropian Songs reading">Taropian Songs reading</a>
-        <a href="tarot_rws.html" target="_blank" rel="noopener" title="RWS reading">RWS reading</a>
-      </div>
-      <div class="footer-col">
-        <h4>Elsewhere</h4>
-        <a href="http://www.youtube.com/@slipthetrap" target="_blank" rel="noopener" title="YouTube">YouTube</a>
-        <a href="shop.html" title="Shop: Art, Books, Decks, Shirts, Etsy…">Shop</a>
-        <a href="chords.html" target="_blank" rel="noopener" title="Chords — internet chord synth">Chords</a>
-        <a href="about.html" title="About">About</a>
-      </div>
-    </div>
-  </div>
+<footer class="page foot">
+  <strong>Elsewhere at Slip the Trap</strong>
+  <nav aria-label="More places to explore">
+    <a target="_blank" rel="noopener" href="https://everythingebooks.org/">EverythingEbooks</a>
+    <a target="_blank" rel="noopener" href="chords.html">Chords</a>
+    <a target="_blank" rel="noopener" href="tarot_taropian_songs.html">Taropian Songs Tarot</a>
+    <a target="_blank" rel="noopener" href="photo.html">Photo Booth</a>
+    <a target="_blank" rel="noopener" href="tarot_rws.html">RWS Tarot</a>
+    <a target="_blank" rel="noopener" href="https://www.youtube.com/@slipthetrap">YouTube</a>
+    <a target="_blank" rel="noopener" href="shop.html">Shop</a>
+  </nav>
 </footer>
 <!-- FOOTER:END -->
-
 </body>
 </html>

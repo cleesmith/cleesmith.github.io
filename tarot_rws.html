@@ -1,13 +1,630 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="refresh" content="0; url=https://claude.ai/public/artifacts/a40d133a-2f1c-4c30-b804-2aaa03014a40">
-  <title>RWS Tarot — redirecting . . .</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rider-Waite-Smith Tarot — Horseshoe Spread</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --cardw:clamp(78px,11vw,124px);
+    --emw:clamp(70px,9vw,104px);
+    --bg:#04121a;
+    --ink:#dcefe9;
+    --muted:#9dbfc4;
+    --dim:#85a4ae;
+    --gold:#4fd1b5;
+    --gold-soft:#9fe8d8;
+    --violet:#8ab7c6;
+    --line:rgba(79,209,181,.30);
+    --line-soft:rgba(255,255,255,.08);
+    --panel:rgba(255,255,255,.035);
+    --glass:rgba(6,24,32,.55);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{ box-sizing:border-box; }
+  [hidden]{ display:none !important; }
+  :focus-visible{ outline:2px solid var(--gold-soft); outline-offset:3px; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:
+      radial-gradient(130% 90% at 50% -15%, #0d2b38 0%, rgba(13,43,56,0) 55%),
+      radial-gradient(80% 55% at 18% 8%, rgba(31,116,126,.22) 0%, rgba(31,116,126,0) 55%),
+      radial-gradient(85% 60% at 84% 12%, rgba(40,96,150,.20) 0%, rgba(40,96,150,0) 55%),
+      radial-gradient(100% 70% at 50% 118%, #0e2f2a 0%, rgba(14,47,42,0) 55%),
+      var(--bg);
+    color:var(--ink); font-family:var(--serif); line-height:1.6;
+    min-height:100vh; overflow-x:hidden;
+  }
+  a{ color:var(--gold); text-decoration:none; }
+  a:hover{ color:var(--gold-soft); }
+
+  /* ---- ambient atmosphere ---- */
+  .ambient{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .sprite{ position:absolute; opacity:0; will-change:transform,opacity;
+    animation:spriteFloat var(--d) linear var(--dl) infinite; }
+  .sprite svg{ display:block; }
+  .fog{ position:absolute; inset:-25%;
+    background:
+      radial-gradient(38% 30% at 28% 32%, rgba(47,174,143,.11), transparent 62%),
+      radial-gradient(42% 34% at 74% 66%, rgba(58,160,201,.11), transparent 62%),
+      radial-gradient(30% 26% at 56% 18%, rgba(159,232,216,.06), transparent 60%);
+    filter:blur(6px); animation:fogdrift 70s ease-in-out infinite alternate; }
+  .vignette{ position:absolute; inset:0;
+    background:radial-gradient(120% 90% at 50% 42%, transparent 52%, rgba(2,8,12,.66) 100%); }
+  @keyframes spriteFloat{
+    0%{ transform:translateY(0) rotate(var(--r)); opacity:0; }
+    12%{ opacity:var(--o); }
+    55%{ opacity:var(--o); }
+    92%{ opacity:0; }
+    100%{ transform:translateY(-70px) rotate(var(--r)); opacity:0; }
+  }
+  @keyframes fogdrift{ from{ transform:translate(0,0) scale(1); } to{ transform:translate(2%,-2%) scale(1.05); } }
+  @media (prefers-reduced-motion: reduce){
+    .sprite,.fog{ animation:none !important; }
+    .sprite{ opacity:.4 !important; }
+  }
+
+  .wrap{ position:relative; z-index:1; max-width:960px; margin:0 auto; padding:30px 18px 70px; }
+
+  /* ---- header ---- */
+  header.top{ text-align:center; margin-bottom:6px; }
+  header.top .eyebrow{ font-family:var(--mono); font-size:11px; letter-spacing:.46em;
+    text-transform:uppercase; color:var(--violet); padding-left:.46em; opacity:.85; }
+  header.top h1{ font-weight:400; letter-spacing:.07em; font-size:clamp(27px,5vw,42px);
+    margin:.34em 0 .12em; color:var(--ink); text-shadow:0 0 26px rgba(79,209,181,.28); }
+  header.top h1 .amp{ color:var(--gold); font-style:italic; }
+  header.top p.sub{ font-style:italic; color:var(--muted); margin:0; font-size:clamp(14px,2.4vw,17px); }
+  .divider{ width:160px; height:1px; margin:16px auto 0; position:relative;
+    background:linear-gradient(90deg,transparent,var(--line),transparent); }
+  .divider::after{ content:"\2726"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    color:var(--gold); font-size:13px; background:var(--bg); padding:0 8px; text-shadow:0 0 10px rgba(79,209,181,.5); }
+
+  /* ---- querent's question ---- */
+  .ask{ max-width:560px; margin:20px auto 0; text-align:center; }
+  .ask-label{ display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.24em;
+    text-transform:uppercase; color:var(--violet); margin-bottom:9px; opacity:.9; }
+  .ask-input{ width:100%; box-sizing:border-box; background:rgba(3,14,20,.55); border:1px solid var(--line-soft);
+    border-radius:18px; padding:12px 18px; color:var(--ink); font-family:var(--serif);
+    font-size:16px; line-height:1.5; outline:none; text-align:center; resize:vertical;
+    min-height:50px; transition:border-color .2s ease; }
+  .ask-input:focus{ border-color:var(--gold); }
+  .ask-input::placeholder{ color:var(--dim); font-style:italic; }
+
+  /* ---- horseshoe ---- */
+  .horseshoe{ position:relative; max-width:900px; margin:22px auto 0;
+    min-height:max(clamp(520px,70vh,660px), calc(var(--cardw) * 1.67 + var(--emw) * 1.67 + 210px)); }
+  .slot{ appearance:none; border:0; background:none; position:absolute; width:var(--cardw); padding:5px; cursor:pointer;
+    transition:transform .3s ease, filter .3s ease; }
+  .slot img{ width:100%; height:auto; aspect-ratio:auto 3/5; display:block; border-radius:7px;
+    box-shadow:0 6px 18px rgba(0,0,0,.6), 0 0 0 1px var(--line); background:#061219; }
+  .slot.revealed img{ box-shadow:0 8px 22px rgba(0,0,0,.6), 0 0 0 1px var(--line), 0 0 26px rgba(79,209,181,.18); }
+  .slot:hover{ filter:brightness(1.08); }
+
+  #s-you{ top:0; left:50%; transform:translateX(-50%); }
+  #s-future,#s-present,#s-past{ left:14%; transform:rotate(-90deg); }
+  #s-setting,#s-obstacles,#s-outcome{ right:14%; transform:rotate(90deg); }
+  #s-future,#s-setting{ top:12%; }
+  #s-present,#s-obstacles{ top:36%; }
+  #s-past,#s-outcome{ top:60%; }
+  @media (hover:hover){
+    #s-you:hover{ transform:translateX(-50%) scale(1.06); }
+    #s-future:hover,#s-present:hover,#s-past:hover{ transform:rotate(-90deg) scale(1.06); }
+    #s-setting:hover,#s-obstacles:hover,#s-outcome:hover{ transform:rotate(90deg) scale(1.06); }
+  }
+
+  /* center cluster */
+  .center{ position:absolute; top:calc(var(--cardw) * 1.8 + 22px); left:50%; transform:translateX(-50%);
+    text-align:center; z-index:5; width:min(30%,195px); }
+  .emblem-wrap{ position:relative; display:block; width:var(--emw); margin:8px auto; }
+  .emblem-wrap::before{ content:""; position:absolute; inset:-14px; border-radius:50%;
+    background:radial-gradient(circle, rgba(79,209,181,.22), rgba(79,209,181,0) 70%);
+    animation:halo 5s ease-in-out infinite alternate; }
+  @keyframes halo{ from{ opacity:.5; transform:scale(.96); } to{ opacity:1; transform:scale(1.06); } }
+  @media (prefers-reduced-motion: reduce){ .emblem-wrap::before{ animation:none; } }
+  .emblem{ position:relative; width:var(--emw); height:auto; aspect-ratio:auto 3/5; border-radius:7px; display:block;
+    box-shadow:0 6px 18px rgba(0,0,0,.5), 0 0 0 1px var(--line); }
+  .btn{ font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--ink); background:var(--glass); border:1px solid var(--line);
+    border-radius:999px; padding:9px 20px; cursor:pointer; transition:all .2s ease; backdrop-filter:blur(6px); }
+  .btn:disabled{ color:var(--muted); cursor:default; }
+  .btn:enabled:hover{ background:rgba(79,209,181,.14); border-color:var(--gold); color:var(--gold-soft); transform:translateY(-1px); }
+  .center .row{ margin:7px 0; }
+
+  /* hover labels */
+  .label{ position:absolute; font-style:italic; color:var(--ink); font-size:13px; max-width:44%; text-align:center;
+    opacity:0; transition:opacity .25s ease; pointer-events:none; z-index:6;
+    background:rgba(3,14,20,.85); border:1px solid var(--line-soft); padding:3px 8px; border-radius:4px; }
+  .slot:hover + .label, .slot:focus-visible + .label{ opacity:1; }
+  #l-you{ top:calc(var(--cardw) * 1.8 + 2px); left:50%; transform:translateX(-50%); }
+  #l-future,#l-present,#l-past{ left:calc(14% + var(--cardw) / 2); transform:translateX(-50%); }
+  #l-setting,#l-obstacles,#l-outcome{ right:calc(14% + var(--cardw) / 2); transform:translateX(50%); }
+  #l-future,#l-setting{ top:22%; }
+  #l-present,#l-obstacles{ top:46%; }
+  #l-past,#l-outcome{ top:70%; }
+
+  /* ---- reading panel ---- */
+  .panel{ max-width:640px; margin:0 auto; }
+  .reading-cta{ text-align:center; padding:6px 0; }
+  .reading-cta .hint{ color:var(--muted); font-style:italic; font-size:15px; margin:10px auto 0; }
+  .read-btn{ display:inline-block; line-height:1.25; font-family:var(--mono); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:#04211b; background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+    border:none; border-radius:999px; padding:13px 28px; cursor:pointer;
+    box-shadow:0 0 0 0 rgba(79,209,181,.5); animation:breathe 3.4s ease-in-out infinite; }
+  @keyframes breathe{ 0%,100%{ box-shadow:0 4px 16px rgba(79,209,181,.22); } 50%{ box-shadow:0 6px 28px rgba(79,209,181,.5); } }
+  @media (prefers-reduced-motion: reduce){ .read-btn{ animation:none; } }
+  .read-btn:hover{ transform:translateY(-1px); }
+
+  /* ---- footer ---- */
+  footer.credit{ text-align:center; margin-top:24px; font-family:var(--mono);
+    font-size:11px; letter-spacing:.08em; color:var(--dim); line-height:1.9; }
+  footer.credit a{ border-bottom:1px solid var(--line); padding-bottom:1px; }
+
+  /* ---- modal ---- */
+  .modal{ position:fixed; inset:0; margin:auto; color:var(--ink); overscroll-behavior:contain;
+    background:linear-gradient(180deg,#0a2431,#04121a); border:1px solid var(--line);
+    border-radius:16px; max-width:min(560px,100% - 28px); width:100%; max-height:90vh; max-height:90dvh; overflow:auto;
+    padding:22px; box-shadow:0 30px 90px rgba(0,0,0,.75), 0 0 50px rgba(40,140,150,.2); }
+  .modal .x{ position:absolute; top:12px; right:14px; font-family:var(--mono); font-size:11px;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--muted); background:#0a2431;
+    border:1px solid var(--line-soft); border-radius:999px; padding:7px 12px; cursor:pointer; }
+  .modal .x:hover{ color:var(--ink); border-color:var(--gold); }
+  .modal .head{ display:flex; gap:18px; align-items:flex-start; }
+  .modal .head img{ width:clamp(96px,30vw,120px); border-radius:8px; flex:none; image-rendering:auto;
+    box-shadow:0 8px 22px rgba(0,0,0,.6), 0 0 0 1px var(--line); }
+  .modal .head .meta h2{ font-weight:400; font-size:22px; margin:2px 0 4px; color:var(--ink); }
+  .modal .head .meta .sm{ font-family:var(--mono); font-size:11px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+  .modal .head .meta .kw{ font-style:italic; color:var(--muted); font-size:14px; }
+  .modal .sect{ margin-top:16px; }
+  .modal .sect .t{ font-family:var(--mono); font-size:11.5px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--dim); margin-bottom:5px; }
+  .modal .sect ul{ margin:0; padding-left:18px; }
+  .modal .sect li{ font-size:14px; color:var(--ink); margin:2px 0; }
+  .modal .sect p{ margin:0; font-size:14px; color:var(--ink); }
+  .modal .aff{ font-style:italic; color:var(--gold-soft); }
+  .modal .modal-credit{ margin-top:18px; padding-top:12px; border-top:1px solid var(--line-soft);
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:var(--dim); }
+
+  /* prompt-inspector button + popup */
+  .prompt-link{ display:inline-block; margin-top:12px; font-family:var(--mono); font-size:10.5px;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--violet); background:transparent;
+    border:1px solid var(--line-soft); border-radius:999px; padding:7px 15px; cursor:pointer;
+    transition:all .2s ease; }
+  .prompt-link:hover{ border-color:var(--gold); color:var(--gold-soft); }
+  .prompt-modal{ max-width:min(640px,100% - 28px); }
+  .prompt-h{ font-weight:400; font-size:21px; margin:2px 0 4px; color:var(--ink); }
+  .prompt-copy{ margin:16px 8px 0 0; font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--ink); background:var(--panel); border:1px solid var(--line);
+    border-radius:999px; padding:9px 20px; cursor:pointer; }
+  .prompt-copy:hover{ border-color:var(--gold); color:var(--gold-soft); }
+
+  .visually-hidden{ position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .modal::backdrop{ background:rgba(2,9,14,.88); backdrop-filter:blur(5px); }
+  body:has(dialog[open]){ overflow:hidden; }
+  .modal .head .meta,.prompt-h{ padding-right:66px; }
+  .prompt-text{ white-space:pre-wrap; overflow-wrap:anywhere; user-select:text; font-size:16px; margin:14px 0 0; }
+  #copyStatus{ color:var(--muted); font-style:italic; font-size:14px; }
+
+  /* Preserve the Horseshoe on small displays and when zoomed. */
+  @media (min-width:641px) and (max-height:900px){
+    .wrap{ padding-block:16px 28px; }
+    header.top h1{ line-height:1.2; margin-block:.2em .1em; }
+    .divider{ margin-top:12px; }
+    .ask{ margin-top:14px; }
+    .ask-label{ margin-bottom:7px; }
+    .ask-input{ padding-block:8px; }
+    .horseshoe{ margin-top:12px; min-height:max(clamp(474px,66vh,610px),calc(var(--cardw) * 1.8 + var(--emw) * 1.67 + 166px)); }
+  }
+  @media (max-width:640px){
+    .wrap{ padding:20px 12px 30px; }
+    header.top h1{ font-size:clamp(19px,6vw,32px); letter-spacing:.045em; }
+    .ask{ margin-top:14px; }
+    .ask-input{ padding:9px 10px; }
+    .center{ width:32%; }
+    .btn{ font-size:11px; letter-spacing:.09em; padding:10px 12px; white-space:nowrap; }
+    #s-future,#s-present,#s-past{ left:calc(16% - var(--cardw) / 2); }
+    #s-setting,#s-obstacles,#s-outcome{ right:calc(16% - var(--cardw) / 2); }
+    #l-future,#l-present,#l-past{ left:2%; transform:none; }
+    #l-setting,#l-obstacles,#l-outcome{ right:2%; transform:none; }
+    .label{ font-size:11px; }
+    #l-you{ max-width:75%; }
+    .modal .head{ flex-direction:column; align-items:center; text-align:center; }
+    .modal .head .meta{ padding-right:0; }
+    .horseshoe{ min-height:438px; margin-top:16px; }
+    .reading-cta .hint{ max-width:345px; }
+  }
+  @media (max-width:420px){
+    :root{ --cardw:clamp(58px,19vw,78px); --emw:clamp(54px,17vw,70px); }
+    .btn{ font-size:clamp(9px,2.8vw,11px); padding-inline:8px; letter-spacing:.07em; }
+    .horseshoe{ min-height:calc(var(--cardw) * 3.47 + 157px); }
+    .center{ top:calc(var(--cardw) * 1.8 + 16px); }
+    .reading-cta .hint{ font-size:14px; }
+  }
+  @media (hover:none){
+    .slot:hover + .label{ opacity:0; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .btn,.slot,.label,.ask-input{ transition:none; }
+  }
+</style>
 </head>
 <body>
-  <p>Taking you to a RWS tarot reader&hellip; if nothing happens,
-     <a href="https://claude.ai/public/artifacts/a40d133a-2f1c-4c30-b804-2aaa03014a40"> click/tap here</a>.</p>
+<div class="ambient" aria-hidden="true">
+  <div id="suits"></div>
+  <div class="fog"></div>
+  <div class="vignette"></div>
+</div>
+
+<main class="wrap">
+  <header class="top">
+    <div class="eyebrow">Tarot</div>
+    <h1>Rider-Waite-Smith <span class="amp">Horseshoe</span></h1>
+    <p class="sub">Seven cards, drawn and read</p>
+    <div class="divider"></div>
+  </header>
+
+  <div class="ask">
+    <label class="ask-label" for="question">Your question</label>
+    <textarea id="question" class="ask-input" rows="2" maxlength="300" autocomplete="off" placeholder="Type your question here — or leave blank for a general reading"></textarea>
+  </div>
+
+  <div class="horseshoe" id="horseshoe" role="group" aria-label="Seven-card Horseshoe">
+    <div class="center">
+      <div class="row"><button class="btn" id="shuffleBtn" type="button" title="Shuffle and draw seven new cards">Shuffle</button></div>
+      <div class="emblem-wrap"><img class="emblem" id="emblem" alt="Rider-Waite-Smith card back"></div>
+      <div class="row"><button class="btn" id="revealBtn" type="button">Reveal all</button></div>
+    </div>
+  </div>
+
+  <p class="visually-hidden" role="status" id="status"></p>
+  <div class="panel">
+    <form class="reading-cta" id="cta" action="https://www.google.com/search"
+          method="get" target="_blank" rel="noopener noreferrer" hidden>
+      <input type="hidden" name="q" id="query">
+      <button type="submit" id="readBtn" class="read-btn" aria-describedby="searchHint">Get your reading <span aria-hidden="true">↗</span></button>
+      <div class="hint" id="searchHint">Google Search opens in a new tab with your seven cards and any question you enter.</div>
+      <button class="prompt-link" type="button" id="promptBtn">Show search text</button>
+    </form>
+  </div>
+  <noscript>Please enable JavaScript to shuffle and reveal your cards.</noscript>
+  <footer class="credit">
+    Rider-Waite-Smith Tarot<br>
+    <a href="rws_images.html" target="_blank" rel="noopener noreferrer">View all 78 cards at full size ↗</a>
+  </footer>
+</main>
+
+<dialog class="modal" id="modal" aria-labelledby="mName" aria-describedby="mPosition">
+    <button class="x" id="modalClose" type="button" autofocus>Close</button>
+    <div class="head">
+      <img id="mImg" alt="">
+      <div class="meta">
+        <div class="sm" id="mPosition"></div>
+        <div class="sm" id="mNum"></div>
+        <h2 id="mName"></h2>
+        <div class="kw" id="mKw"></div>
+      </div>
+    </div>
+    <div class="sect" id="mElemWrap"><div class="t">Elemental</div><p id="mElem"></p></div>
+    <div class="sect" id="mAffWrap"><div class="t">Affirmation</div><p class="aff" id="mAff"></p></div>
+    <div class="sect"><div class="t">Light</div><ul id="mLight"></ul></div>
+    <div class="sect"><div class="t">Shadow</div><ul id="mShadow"></ul></div>
+    <div class="sect" id="mQWrap"><div class="t">Questions to ask</div><ul id="mQ"></ul></div>
+    <div class="modal-credit"><a href="rws_images.html" target="_blank" rel="noopener noreferrer">View all 78 cards at full size ↗</a></div>
+</dialog>
+<dialog class="modal prompt-modal" id="promptModal" aria-labelledby="promptTitle">
+    <button class="x" id="promptClose" type="button" autofocus>Close</button>
+    <h2 class="prompt-h" id="promptTitle">Your Google search</h2>
+    <p class="prompt-text" id="promptText"></p>
+    <button class="prompt-copy" id="promptCopy" type="button">Copy text</button>
+    <span id="copyStatus" role="status"></span>
+</dialog>
+
+<script>
+"use strict";
+/* Image paths match the site’s RWS gallery. The back is never drawn as a face. */
+const DATA = {
+  back: "images/rws_tarot/00_crackle_back.png",
+  cards: [
+    {"name":"The Fool","num":"0","arcana":"Major Arcana","kw":["freedom","faith","inexperience","innocence"],"light":["Freeing yourself from limitation","Expressing joy and youthful vigor","Being open-minded","Taking a leap of faith","Attuning yourself to your instincts","Being eager or curious","Exploring your potential","Embracing innovation and change"],"shadow":["Being gullible and naive","Taking unnecessary risks","Failing to be serious when required","Being silly or distracted","Lacking experience","Failing to honor well-established traditions and limits","Behaving inappropriately"],"elem":"Air","aff":null,"q":["What would I do if I felt free to take a leap?","How willing am I to be vulnerable and open?","How might past experiences help in this new situation?"],"img":"images/rws_tarot/RWS_Tarot_00_Fool.jpg"},
+    {"name":"The Magician","num":"1","arcana":"Major Arcana","kw":["capability","empowerment","activity"],"light":["Taking appropriate action","Receiving guidance from a higher power","Becoming a channel of divine will","Expressing masculine energy in appropriate and constructive ways","Being yourself in every way"],"shadow":["Inflating your own ego","Abusing talents","Manipulating or deceiving others","Being too aggressive","Using cheap illusions to dazzle others","Refusing to invest the time and effort needed to master your craft","Taking shortcuts"],"elem":"The Sun/Mercury","aff":null,"q":["What am I empowered to do?","How might my abilities come into play?","To what extent am I making the most of my talents?"],"img":"images/rws_tarot/RWS_Tarot_01_Magician.jpg"},
+    {"name":"The High Priestess","num":"2","arcana":"Major Arcana","kw":["intuition","reflection","purity","initiation"],"light":["Listening to your feelings and intuitions","Exploring unconventional spirituality","Keeping secrets","Being receptive","Reflecting instead of acting","Observing others","Preserving purity"],"shadow":["Being aloof","Obsessing on secrets and conspiracies","Rejecting guidance from spirit or intuition","Revealing all","Ignoring gut feelings","Refusing to become involved, even when involvement is appropriate"],"elem":"The Moon","aff":null,"q":["What might a rebel against tradition do?","What isn't being said or revealed?","What could be achieved by observing and reflecting?"],"img":"images/rws_tarot/RWS_Tarot_02_High_Priestess.jpg"},
+    {"name":"The Empress","num":"3","arcana":"Major Arcana","kw":["fertility","productivity","ripeness","nurturing"],"light":["Nurturing yourself and others","Bearing fruit","Celebrating your body","Bearing (literal or figurative) children","Reveling in luxury","Mothering those around you in positive ways","Enjoying your sexuality","Getting things done"],"shadow":["Overindulging","Being greedy","Smothering someone with attention","Debilitating someone by being overprotective","Inhibiting productivity by obsessing on productivity","Being overcome by addictive behavior"],"elem":"Venus","aff":null,"q":["What would a concerned and capable mother do?","What can I do that would emphasize growth?","How can I celebrate my own sensuality and sexuality?"],"img":"images/rws_tarot/RWS_Tarot_03_Empress.jpg"},
+    {"name":"The Emperor","num":"4","arcana":"Major Arcana","kw":["authority","regulation","direction","structure"],"light":["Exercising authority","Defining limits","Directing the flow of work","Communicating clear guidelines","Being in control of yourself and others","Tempering aggressive masculinity with wisdom and experience"],"shadow":["Micromanaging","Crushing the creativity of others with a rigid, iron-fisted approach","Insisting on getting your own way","Assuming a dictatorial mindset","Using overt force to achieve your goals and maintain order"],"elem":"Mars/Aries","aff":null,"q":["How does the issue of control or regulation impact this situation?","What would a compassionate but strict father do?","What needs more control?"],"img":"images/rws_tarot/RWS_Tarot_04_Emperor.jpg"},
+    {"name":"The Hierophant","num":"5","arcana":"Major Arcana","kw":["guidance","knowledge","revelation","belief"],"light":["Teaching or guiding others","Searching for the truth","Asking for guidance from a higher power","Acknowledging the wisdom and experience of others","Taking vows","Engaging in heartfelt rituals","Volunteering"],"shadow":["Using experience as a means of manipulating or misguiding others","Being dogmatic","Favoring tradition over what is expedient or necessary","Going through the motions of empty rituals","Concealing wisdom","Restricting access to spiritual truths or the gods"],"elem":"Taurus/Earth","aff":null,"q":["What role might tradition or religion play in this situation?","Who authored the rules? Who enforces them? Why?","How might an experienced guide impact this situation?"],"img":"images/rws_tarot/RWS_Tarot_05_Hierophant.jpg"},
+    {"name":"The Lovers","num":"6","arcana":"Major Arcana","kw":["love","passion","unity","choice"],"light":["Being in love","Showing your love to others","Expressing passion or romantic feelings","Aligning yourself with groups or like-minded others","Bringing people together","Making well-informed decisions"],"shadow":["Debilitating passion","Allowing an unhealthy desire for love to motivate destructive behavior","Disrupting unity","Working against the best interests of those who care about you","Ill-informed decisions"],"elem":"Gemini","aff":null,"q":["What guides my choices?","What is my heart leading me to do?","How might this decision transform me as a person?"],"img":"images/rws_tarot/RWS_Tarot_06_Lovers.jpg"},
+    {"name":"The Chariot","num":"7","arcana":"Major Arcana","kw":["advancement","victory","triumph","success"],"light":["Breaking through barriers","Moving forward with confidence and authority","Reaching the pinnacle of success","Basking in the glory of achievement","Guiding an effort to total victory","Establishing yourself as a worthy leader"],"shadow":["Resting on laurels","Riding roughshod over the feelings or expectations of others","Focusing more on past successes than future opportunities","Failing to rein in impulsive behavior"],"elem":"Cancer","aff":null,"q":["To what extent have I arrived? What will my next challenge be?","How can I use past achievements to their best advantage?","What would the criteria for real and meaningful success be?"],"img":"images/rws_tarot/RWS_Tarot_07_Chariot.jpg"},
+    {"name":"Strength","num":"8","arcana":"Major Arcana","kw":["discipline","boldness","self-discipline","power","vitality"],"light":["Imposing restrictions on yourself for your own benefit","Bringing your passions under the control of reason","Resisting impulses that work against your best interests","Taking bold action"],"shadow":["Indulging weakness, even when you know it will damage your health and happiness","Languishing in addiction","Allowing your instincts to tame and conquer you","Failing to take a stand when necessary"],"elem":"Libra or Leo","aff":null,"q":["To what extent is your life (or work) balanced?","How can you achieve greater objectivity?","What course of action would be fair to everyone concerned?"],"img":"images/rws_tarot/RWS_Tarot_08_Strength.jpg"},
+    {"name":"The Hermit","num":"9","arcana":"Major Arcana","kw":["solitude","experience","stillness","withdrawal"],"light":["Becoming or seeking out a guru","Going on a retreat","Recharging spiritual or creative batteries","Lighting the way for those with less experience","Stepping back to gain perspective"],"shadow":["Being a loner","Fearing contact with others","Becoming a know-it-all","Inflating claims of expertise","Hiding your skills and talents out of fear of unworthiness"],"elem":"Virgo","aff":null,"q":["What would happen if I simply withdrew and took no action?","How can I get some perspective on the situation?","Who has walked this path before me? How can I enlist his or her help?"],"img":"images/rws_tarot/RWS_Tarot_09_Hermit.jpg"},
+    {"name":"Wheel of Fortune","num":"10","arcana":"Major Arcana","kw":["luck","randomness","cycles","karma","fate","revolution"],"light":["Allowing events to unfold","Seeing the larger pattern in everyday events","Trusting your luck","Watching for cycles","Believing that \"what goes around, comes around\""],"shadow":["Losing money gambling","Refusing to do your part to bring a plan to fruition","Taking a fatalistic approach to life","Fighting the natural course of events"],"elem":"Jupiter","aff":null,"q":["How does this challenge fit into a larger pattern?","What role does luck play in my circumstances?","What can I control? How should I know when to relinquish control?"],"img":"images/rws_tarot/RWS_Tarot_10_Wheel_of_Fortune.jpg"},
+    {"name":"Justice","num":"11","arcana":"Major Arcana","kw":["balance","law","fairness","objectivity"],"light":["Making an objective decision","Weighing an issue carefully before taking action","Appropriately scaling your reaction to a situation","Getting all the facts","Considering evidence","Deliberating"],"shadow":["Delivering harsh criticism","Obsessing on rules and regulations","Playing by the book even when it is destructive or counterproductive to do so","Confusing snap decisions with timely action","Playing favorites"],"elem":"Leo or Libra","aff":null,"q":["How can I enhance my self-discipline?","What behaviors tempt me? How can I resist?","What instincts do I continue to struggle with today?"],"img":"images/rws_tarot/RWS_Tarot_11_Justice.jpg"},
+    {"name":"The Hanged Man","num":"12","arcana":"Major Arcana","kw":["enlightenment","sacrifice","perspective","suspension","reversals"],"light":["Seeing growth opportunities in unpleasant events","Experiencing a dramatic change in personal perspective","Making the best of an unforeseen change in your life or work","Suspending disbelief","Making sacrifices"],"shadow":["Being untrue to yourself and your values","Refusing to make sacrifices when appropriate","Refusing to adapt to new situations","Blaming others","Profiting at the expense of others"],"elem":"Water","aff":null,"q":["How can I radically alter my perspective?","How might being stuck actually be a blessing in disguise?","How can I help myself see the glass as half full?"],"img":"images/rws_tarot/RWS_Tarot_12_Hanged_Man.jpg"},
+    {"name":"Death","num":"13","arcana":"Major Arcana","kw":["ending","conclusion","transition","passage","departure"],"light":["Bringing an unpleasant phase of life to an end","Recognizing and celebrating the conclusion of something","Putting bad habits to rest","Becoming a new person","Leaving one person, place, or thing for another","Letting go"],"shadow":["Obsessing on death and dying","Refusing to give up old habits or unhealthy relationships","Insisting that everything and everyone should stay the same forever","Failing to take good care of yourself"],"elem":"Scorpio","aff":null,"q":["What needs to end?","How might an ending actually be a blessing in this situation?","What's next?"],"img":"images/rws_tarot/RWS_Tarot_13_Death.jpg"},
+    {"name":"Temperance","num":"14","arcana":"Major Arcana","kw":["blending","synthesis","mediation","combination","harmony"],"light":["Bringing opposites together","Moderating your actions or emotions","Finding middle ground","Reaching compromises","Synthesizing solutions that please everyone involved","Using the old to make something new"],"shadow":["Going to extremes","Disrupting group efforts","Ignoring healthy approaches to life","Becoming an addict","Practicing gluttony","Tearing something or someone apart","Breaking alliances"],"elem":"Sagittarius","aff":null,"q":["How can I avoid extremes?","What does everyone involved have in common?","How might combining familiar things help me create something new?"],"img":"images/rws_tarot/RWS_Tarot_14_Temperance.jpg"},
+    {"name":"The Devil","num":"15","arcana":"Major Arcana","kw":["shadow","materialism","bondage","delusion"],"light":["Appreciating the luxuries that life has to offer","Being comfortable in your own skin","Enjoying your sexuality","Splurging on an expensive personal item","Embracing the fact that everyone has a darker side","Dealing with unhealthy impulses in healthy ways"],"shadow":["Putting excessive emphasis on appearances","Always wanting more","Valuing possessions more than people or relationships","Allowing base instincts to govern your life","Being selfish","Attributing your own dark impulses to outside forces or other people"],"elem":"Capricorn","aff":null,"q":["What enslaves me? How can I set myself free?","How can I re-evaluate the importance I assign to material things?","To what extent do my cravings define me?"],"img":"images/rws_tarot/RWS_Tarot_15_Devil.jpg"},
+    {"name":"The Tower","num":"16","arcana":"Major Arcana","kw":["demolition","upheaval","deconstruction","disaster","destruction"],"light":["Breaking out of old, confining habits and mindsets","Clearing the way for new growth","Dispelling the influence of an inflated ego","Getting back to basics","Stripping away harmful illusions","Receiving sudden insight"],"shadow":["Clinging to traditions that repress growth","Engaging in willful blindness","Rejecting evidence that change is needed","Ignoring guidance from a higher power","Maliciously engaging in destructive behavior"],"elem":"Mars","aff":null,"q":["How might the current situation dramatically alter my perspective?","How might this loss open the door for new growth?","What attitudes need to be struck down before I proceed?"],"img":"images/rws_tarot/RWS_Tarot_16_Tower.jpg"},
+    {"name":"The Star","num":"17","arcana":"Major Arcana","kw":["hope","optimism","openness","certainty","faith","longing","truth"],"light":["Hoping for the best","Believing good things happen to good people","Seeing events in the best possible light","Adopting a generous spirit","Seeking guidance from above","Embracing possibility over probability"],"shadow":["Denying unpleasant truths","Denying personal accountability and saying, \"Things just happen!\"","Ignoring signs and omens","Preferring illusion to reality","Spreading pessimism and stinginess of spirit"],"elem":"Aquarius","aff":null,"q":["What would my higher power direct me to do?","How can I be less self-conscious and guarded?","How can I better attune myself to the abundance of life's blessings?"],"img":"images/rws_tarot/RWS_Tarot_17_Star.jpg"},
+    {"name":"The Moon","num":"18","arcana":"Major Arcana","kw":["mystery","fantasy","imagination","dreams","uncertainty"],"light":["Enjoying healthy fantasies and daydreams","Using your imagination","Practicing magic or celebrating the magic of everyday life","Attuning yourself to the cycles of nature","Embracing the unknown"],"shadow":["Becoming unable to separate fantasy from reality","Suffering from delusions","Losing your appreciation for the fantastic or magical","Adopting a ruthlessly logical mindset","Failing to appreciate life's mysteries"],"elem":"Pisces","aff":null,"q":["How can I face my fears and move forward?","What helpers can serve me as guides through my personal darkness?","How can I deal with the unknown in healthy ways?"],"img":"images/rws_tarot/RWS_Tarot_18_Moon.jpg"},
+    {"name":"The Sun","num":"19","arcana":"Major Arcana","kw":["joy","brilliance","validation","attention","energy"],"light":["Seeing things clearly","Experiencing intense joy","Celebrating your own successes","Knowing you're good at what you do","Gaining recognition for your personal genius"],"shadow":["Being dazzled by your own accomplishments","Becoming absorbed in your own self-image","Feeling rushed and distracted","Exerting yourself to the point of exhaustion","Overstating your abilities or misrepresenting your achievements"],"elem":"The Sun","aff":null,"q":["How can I take best advantage of the attention coming my way?","What are my highest spiritual goals?","How can I avoid being bedazzled by the energy swirling around me?"],"img":"images/rws_tarot/RWS_Tarot_19_Sun.jpg"},
+    {"name":"Judgement","num":"20","arcana":"Major Arcana","kw":["revival","renewal","resurrection","evaluation","invitation"],"light":["Receiving a wake-up call","Discovering a new purpose in life","Becoming totally and completely yourself","Receiving a well-deserved reward","Passing an evaluation or examination","Welcoming the start of a new phase of life"],"shadow":["Being weighed in the balances and found wanting","Failing to measure up to a well-defined standard","Being caught goofing off or misbehaving","Failing to prepare for an examination you know is coming","Rejecting an opportunity to reinvent yourself"],"elem":"Fire","aff":null,"q":["What is the main thing I need to realize about myself?","In what way might the universe be trying to get my attention?","If I were to reinvent myself, what would I become?"],"img":"images/rws_tarot/RWS_Tarot_20_Judgement.jpg"},
+    {"name":"The World","num":"21","arcana":"Major Arcana","kw":["wholeness","integration","totality","completeness","fullness"],"light":["Having it all","Knowing and loving yourself as completely as possible","Seeing the interconnection of all things and people","Enhancing your perspective","Living life to its fullest","Understanding the meaning of life"],"shadow":["Allowing greed and envy to prevent you from enjoying what you do possess","Failing to see the larger design in ordinary events","Believing that everything that exists can be touched, counted, or measured","Failing to see the divine reflected in those around you"],"elem":"Saturn","aff":null,"q":["For me, what would having it all mean?","How aware am I of my own connectedness to the world around me?","What keeps me from having it all right now, today?"],"img":"images/rws_tarot/RWS_Tarot_21_World.jpg"},
+    {"name":"Ace of Wands","num":"1","arcana":"Minor Arcana","kw":["desire","inspiration","vision","creation","invention"],"light":["Being inspired","Identifying an important goal","Being given the opportunity to do whatever you want to do","Giving or receiving direction","Seeing a solution","Creating something new","Being aroused, sexually or creatively"],"shadow":["Failing to take advantage of a great opportunity","Being ineffectual or lazy","Making an inadequate effort","Working toward a goal, but lacking the resources or initiative to achieve success","Setting inappropriate goals","Failing to take a stand"],"elem":null,"aff":"\"I jump at the opportunity to pursue my heart's desire.\"","q":["What do I really want, more than anything else?","What happens if I let this opportunity pass me by?","How clearly have I defined my directions, values, and goals?"],"img":"images/rws_tarot/Wands01.jpg"},
+    {"name":"Two of Wands","num":"2","arcana":"Minor Arcana","kw":["conflict","decision","option","individuality"],"light":["Having a choice","Offering or being offered an option","Seeing the value of another person's approach","Understanding there's more than one way to \"skin a cat\"","Successfully doing more than one thing at a time","Being empowered to make a choice"],"shadow":["Misrepresenting your intentions","Doing one thing while desiring another","Changing course mid-stream for no good reason","Refusing to change your goal even when pursuing it no longer makes sense","Disregarding the input of others"],"elem":null,"aff":"\"With my goals in mind, I make confident choices.\"","q":["In a conflict, how do you decide who wins?","What values govern your decision-making process?","What choice will you make if you make no choice at all?"],"img":"images/rws_tarot/Wands02.jpg"},
+    {"name":"Three of Wands","num":"3","arcana":"Minor Arcana","kw":["implementation","action","exploration"],"light":["Putting a plan into motion","Taking that critical first step","Making good things happen","Going beyond your limits","Blazing new trails","Hitting the ground running","Seeing your plans come to fruition"],"shadow":["Procrastinating","Knowing what to do, but refusing to do it","Launching a project without a clear definition of who should do what","Rejecting an opportunity to try something new","Failing to finish what you start"],"elem":null,"aff":"\"I take the steps necessary to put my plans in action.\"","q":["How can you make a habit of breaking your habits?","How can you be a decisive leader in this circumstance?","What's your action plan for the next week, month, year, or decade?"],"img":"images/rws_tarot/Wands03.jpg"},
+    {"name":"Four of Wands","num":"4","arcana":"Minor Arcana","kw":["celebration","jubilation","community","teamwork","completion"],"light":["Sharing in a great celebration","Sharing in a communal sense of achievement and success","Preparing for a party","Working together toward a common goal","Giving or winning awards"],"shadow":["Keeping your nose to the grindstone","Recognizing good work by demanding more work","Failing to share in a group celebration","Allowing sour grapes to poison your moment in the sun","Refusing to do your part"],"elem":null,"aff":"\"My contributions are worthy of celebration.\"","q":["To what extent am I doing my part?","What kind of recognition would be most meaningful?","How might a celebration now impact community morale?"],"img":"images/rws_tarot/Wands04.jpg"},
+    {"name":"Five of Wands","num":"5","arcana":"Minor Arcana","kw":["confrontation","disruption","distinction","objection","strife"],"light":["Calmly expressing a dissenting opinion","Allowing someone to use his or her own methods to get a job done","Opening the floor for discussion or debate","Comparing progress made so far to standards set earlier"],"shadow":["Berating others for their ridiculous opinions","Picking fights","Offering destructive criticism","Baiting people with barbed remarks","Disrupting progress with an endless stream of pointless objections"],"elem":null,"aff":"\"I can express dissent in constructive ways.\"","q":["To what extent is your current issue worth fighting for?","What alternatives are there to outright conflict?","What happens in a \"fair fight?\" How can you keep this fight fair?"],"img":"images/rws_tarot/Wands05.jpg"},
+    {"name":"Six of Wands","num":"6","arcana":"Minor Arcana","kw":["victory","achievement","success","triumph"],"light":["Outperforming your peers","Winning a competition","Being recognized as a capable person","Having your \"moment in the spotlight\"","Being cheered on by the crowd","Getting an award","Earning the admiration of others","Telling someone, \"Good job!\""],"shadow":["Being a bad winner","Allowing your achievements to inflate your ego","Looking down on people who seem less capable","Craving to be the center of attention","Giving or receiving insincere praise","Envying the achievements of others"],"elem":null,"aff":"\"I value sincere praise.\"","q":["What kind of recognition do I crave? Why?","How freely do I praise the achievements of others?","What happens when the parade is over?"],"img":"images/rws_tarot/Wands06.jpg"},
+    {"name":"Seven of Wands","num":"7","arcana":"Minor Arcana","kw":["bravery","resolve","determination"],"light":["Refusing to be silenced through fear or intimidation","Continuing a fight against all odds","Being fierce","Defending yourself against physical and emotional attacks","Refusing to put up with abuse","Clinging to your values despite all pressure to abandon them"],"shadow":["Having a chip on your shoulder","Taking unnecessary risks as a means of proving your fearlessness","Looking for an opportunity to take offense","Responding to constructive criticism with defensiveness","Refusing to stand up for yourself and your beliefs"],"elem":null,"aff":"\"I am willing to take a stand for what I believe in.\"","q":["When do you feel most threatened? When do you get defensive?","How capable are you of defending yourself?","What kinds of beliefs are worth defending?"],"img":"images/rws_tarot/Wands07.jpg"},
+    {"name":"Eight of Wands","num":"8","arcana":"Minor Arcana","kw":["speed","swiftness","responsiveness","change"],"light":["Taking swift action","Moving forward with a plan as quickly as possible","Energizing yourself","Adapting to sudden changes","Taking setbacks in stride","Embracing the idea that nothing stays the same forever","Reacting quickly and appropriately to unforeseen problems"],"shadow":["Giving in to panic","Running in circles and screaming","Insisting things must always stay the same","Stirring the pot just to see what will happen","Rushing others","Refusing to re-evaluate a schedule or program, even when it's clearly no longer appropriate"],"elem":null,"aff":"\"I adapt quickly to change.\"","q":["How quickly to you adapt to change?","What would your response be to overwhelming, sudden change?","What changes are on your horizon? How well have you prepared for them?"],"img":"images/rws_tarot/Wands08.jpg"},
+    {"name":"Nine of Wands","num":"9","arcana":"Minor Arcana","kw":["toughness","persistence","stamina","loyalty","release"],"light":["Sticking with it for the duration","Fulfilling your promises and obligations","Bearing up under incredible duress","Dragging yourself across the finish line","Picking yourself up by your own bootstraps","Refusing to quit","Going as far as you can go and being satisfied with your performance"],"shadow":["Making yourself a martyr","Abandoning your post","Giving up at the first sign of opposition","Being prevented from fulfilling an obligation","Failing to be dependable","Refusing to let something go that needs to be released","Beating a dead horse"],"elem":null,"aff":"\"When the going gets tough, I stay the course.\"","q":["How do you cope when things get really tough?","When you get low, what encourages you to go on?","At what point should you be able to let this situation go?"],"img":"images/rws_tarot/Wands09.jpg"},
+    {"name":"Ten of Wands","num":"10","arcana":"Minor Arcana","kw":["exhaustion","resistance","burden","oppression"],"light":["Holding your own in extreme circumstances","Helping others carry their burdens","Coming to the aid of the oppressed","Knowing and being honest about your own limits","Recognizing when you are not well-suited for a particular task"],"shadow":["Taking on more work than you know you can handle","Refusing to say \"No\" when you're already overloaded","Making a habit of working overtime","Shielding others from facing the consequences of their own poor judgment","Over-extending yourself on a regular basis"],"elem":null,"aff":"\"I respect my own limits.\"","q":["How will you know when you reach the end of your rope?","How easily do you say no to new projects and requests?","What projects could you delegate...or eliminate?"],"img":"images/rws_tarot/Wands10.jpg"},
+    {"name":"Page of Wands","num":"11","arcana":"Minor Arcana","kw":["enthusiasm","eagerness","confidence","validation","affirmation"],"light":["Leaping at a new opportunity","Being a cheerleader or ardent advocate for your cause","Being a True Believer","Taking first steps toward independence","Trusting in your own abilities","Asking for feedback"],"shadow":["Basing your entire self-image on what others think","Seizing every new idea that comes your way without question","Habitually discounting input or feedback from others","Being so eager to \"do it yourself\" that you hinder your own progress"],"elem":"Earth of Fire.","aff":"\"I can do this.\"","q":["How easily do you admit your own inexperience?","How can you be a better student or employee?","What qualities would make a total beginner's voyage of discovery easier?"],"img":"images/rws_tarot/Wands11.jpg"},
+    {"name":"Knight of Wands","num":"12","arcana":"Minor Arcana","kw":["boldness","bravado","passion","persuasion","advocacy"],"light":["Charging ahead","Making rapid progress","Refusing limits","Dazzling those around you with your wit and charm","Convincing others of your right to leadership","Convincing others to follow you","Being a catalyst for change"],"shadow":["Blundering forward with inadequate skill or information","Running roughshod over the feelings of others","Using sex appeal to manipulate others","Forcing your leadership or ideology on others","Beginning many projects without finishing any"],"elem":"Air of Fire.","aff":"\"I can lead the way to success.\"","q":["To what extent have you defined your ultimate goal?","What's the fastest way to get the job done? Is this necessarily the best way?","How long has it been since you looked back to see if others really are following your lead?"],"img":"images/rws_tarot/Wands12.jpg"},
+    {"name":"Queen of Wands","num":"13","arcana":"Minor Arcana","kw":["attention","attraction","unification","collaboration"],"light":["Paying close attention","Helping others focus on the issue at hand","Getting everyone to work together","Identifying common ground","Bringing people together, despite their differences","Using reverse psychology"],"shadow":["Being distracted, or using your charms or skills to distract others from the goal","Calling attention to yourself with negative or unhealthy behaviors","Disrupting group activities as a means of feeding your own ego"],"elem":"Water of Fire.","aff":"\"I use my influence to promote unity.\"","q":["How attentive am I?","How can I draw people's attention to what we have in common?","To what extent am I able to convince people to do what I want them to do?"],"img":"images/rws_tarot/Wands13.jpg"},
+    {"name":"King of Wands","num":"14","arcana":"Minor Arcana","kw":["creativity","ingenuity","achievement","direction"],"light":["Putting old things together in new and exciting ways","Coming up with unexpected solutions","Using your experience to solve puzzles and problems","Doing what you set out to do","Directing the efforts of others"],"shadow":["Using your creativity to get out of honest work","Investing great energy in avoiding responsibility","Boasting about achievements without putting your expertise to practical use","Lording it over others"],"elem":"Fire of Fire","aff":"\"I use my authority and experience to get things done faster.\"","q":["How confident a leader am I?","How can I project more confidence?","How can I offer my expertise in ways that inspire others to follow me?"],"img":"images/rws_tarot/Wands14.jpg"},
+    {"name":"Ace of Pentacles","num":"1","arcana":"Minor Arcana","kw":["health","wealth","practicality","receiving"],"light":["Outlining a plan for achieving prosperity","Becoming aware of opportunities to improve income or health","Realizing you have everything you need","Appreciating everything the Universe has given you","Receiving the perfect gift at the perfect time"],"shadow":["Indulging in relentless consumerism","Wanting more, no matter how much you have","Obsessing on your account balance","Suffering from hypochondria","Consuming blessings without expressing gratitude","Taking what you want without concern for the needs of others"],"elem":null,"aff":"\"I am open to and thankful for my blessings.\"","q":["If I made my decision based solely on practical concerns, what would my decision be?","What resources are available to me?","What will be the physical and financial impact of my decisions?"],"img":"images/rws_tarot/Pents01.jpg"},
+    {"name":"Two of Pentacles","num":"2","arcana":"Minor Arcana","kw":["evaluation","decision","budgeting","diagnosis"],"light":["Weighing options","Comparing prices","Determining the value of one option over another","Juggling resources to make ends meet","Making difficult choices based on what's best for your body or your bankbook","Looking at the bottom line","Asking for a second opinion on health issues"],"shadow":["Engaging in endless price comparison","Putting off a buying decision for fear of finding a slightly better value later on","Buying something without regard for value","Breaking your budget with unnecessary expenses","Engaging in behavior with no regard for how your body or bankbook will be impacted"],"elem":null,"aff":"\"Before taking action, I consider costs.\"","q":["What values govern my decisions?","How willing am I to sacrifice a little pleasure now in order to have more pleasure later on?","Given my current situation, which course of action will give me more of what I really need?"],"img":"images/rws_tarot/Pents02.jpg"},
+    {"name":"Three of Pentacles","num":"3","arcana":"Minor Arcana","kw":["expression","production","work","contribution"],"light":["Finishing a project","Setting and meeting standards","Performing according to specifications","Making something others value","Creating something new","Doing your part in a group project","Delivering exactly what others have asked for"],"shadow":["Pandering to the tastes of others","Failing to deliver what you've promised","Not delivering your best work unless closely supervised","Ignoring or breaking agreements with those who have invested in you","Refusing to do your part","Failing to abide by a clearly-outlined agreement with yourself or others"],"elem":null,"aff":"\"My work produces results.\"","q":["How can I get more done?","What's expected of me? How large a role do I play in controlling those expectations?","What's been agreed to? How well has that agreement been followed?"],"img":"images/rws_tarot/Pents03.jpg"},
+    {"name":"Four of Pentacles","num":"4","arcana":"Minor Arcana","kw":["protection","conservation","preservation","safety"],"light":["Saving for a rainy day","Fasting as part of a spiritual practice","Dieting in an effort to improve your body","Abstaining from sex as a way of honoring a spiritual tradition or personal promise","Being financially conservative","Establishing a trust fund","Opening a savings account"],"shadow":["Being stingy","Refusing to spend money that needs to be spent","Withholding sex from your partner","Taking care of your own needs exclusively, without regard for the needs of others","Spending a dollar to save a penny","Failing to be a good manager of the blessings you've been given"],"elem":null,"aff":"\"I use my resources wisely.\"","q":["What factors determine how conservative or generous you are?","What kinds of things must be preserved at all costs?","When is greediness or stinginess a good trait to have? When might generosity work against you?"],"img":"images/rws_tarot/Pents04.jpg"},
+    {"name":"Five of Pentacles","num":"5","arcana":"Minor Arcana","kw":["poverty","destitution","need","crisis"],"light":["Recognizing your needs and taking action to fulfill them","Doing as much as you can do with what little you have","Admitting you need help","Embracing the aid that comes your way","Focusing on what you have versus what you don't","Looking for the light at the end of the tunnel"],"shadow":["Exaggerating your financial or physical needs","Adopting a poverty mentality","Refusing to support yourself","Refusing offers of support","Playing the martyr","Turning down opportunities to improve your health or finances","Wallowing in misery"],"elem":null,"aff":"\"I have faith that what I need will appear.\"","q":["What critical resources do I lack?","What people or groups would come to my aid if I asked?","How might an impoverished spirit be impacting my physical or financial condition?"],"img":"images/rws_tarot/Pents05.jpg"},
+    {"name":"Six of Pentacles","num":"6","arcana":"Minor Arcana","kw":["charity","fairness","cooperation","sharing"],"light":["Giving time, money, or effort to a charity","Taking part in a group effort","Lending your resources to others without expecting anything in return","Making sure everyone is treated equally","Working together toward a common goal","Redistributing wealth, time, or attention","Tithing","Sharing credit for your success"],"shadow":["Making a loan as a means of gaining control over someone","Using charitable acts to draw attention to yourself","Dividing work or resources unfairly","Failing to do your part in a group effort","Ignoring obligations and commitments"],"elem":null,"aff":"\"Knowing I will receive more, I share my resources freely.\"","q":["How do I feel about charity? About giving it? About receiving it?","How can I know if I'm treating others fairly?","What could I give that no one else can?"],"img":"images/rws_tarot/Pents06.jpg"},
+    {"name":"Seven of Pentacles","num":"7","arcana":"Minor Arcana","kw":["assessment","evaluation","re-evaluation","reflection"],"light":["Measuring progress toward your goal","Looking at results with an eye toward improving performance","Asking, \"How happy am I?\"","Coming up with ideas for improving your health or prosperity","Deciding it's time for a change","Expressing an honest opinion"],"shadow":["Becoming distracted by melancholy thoughts","Longing for \"the good old days\"","Beating yourself up over lost opportunities","Judging your own work harshly","Holding others to inappropriate standards","Refusing to take part in a project, then whining about the quality of the outcome"],"elem":null,"aff":"\"To stay on target, I measure my progress.\"","q":["To what extent have I fulfilled my own expectations?","What are the terms of success?","How can I be happier with the progress I've made?"],"img":"images/rws_tarot/Pents07.jpg"},
+    {"name":"Eight of Pentacles","num":"8","arcana":"Minor Arcana","kw":["effort","work diligence","skill"],"light":["Doing your best","Bringing enthusiasm and zeal to your work","Making an effort to be the best you can be","Finding the work that is right for you","Taking care of the small details","Becoming a finely skilled craftsperson","Building something with your hands","Making a handmade gift"],"shadow":["Working yourself to death","Doing a half-hearted or sloppy job","Continuing in a job you hate","Buying thoughtless gifts","Producing work with shoddy craftsmanship","Rushing through your work","Rejecting opportunities to learn more about your craft"],"elem":null,"aff":"\"I give myself wholeheartedly to the task of the moment.\"","q":["How long has it been since you were \"lost in your work?\"","How can you improve your level of dedication and focus?","What work do you do best? What about that work appeals to you?"],"img":"images/rws_tarot/Pents08.jpg"},
+    {"name":"Nine of Pentacles","num":"9","arcana":"Minor Arcana","kw":["training","discipline","confidence","enough"],"light":["Investing time in learning or teaching a difficult task","Restraining yourself from physical or financial extremes","Making sacrifices as a way of achieving larger goals","Breaking a complex task down into simple steps","Wanting what you have","Knowing the difference between needs and wants"],"shadow":["Being assigned to a task without being trained to perform it","Pursuing a position for which you are not qualified","Disregarding requirements","Refusing to dedicate adequate time or attention when learning about something or someone new","Always craving more"],"elem":null,"aff":"\"I know enough to be confident in my decisions.\"","q":["If you could not have what you want, how would you make do?","Could you make a complex task easier by breaking it down into smaller steps?","How patient are you during the learning process? With yourself? With others?"],"img":"images/rws_tarot/Pents09.jpg"},
+    {"name":"Ten of Pentacles","num":"10","arcana":"Minor Arcana","kw":["wealth","abundance","acquisition","greed"],"light":["Celebrating your physical and financial blessings","Realizing how lucky or how blessed you are","Being satisfied with your physical and financial achievements","Taking best advantage of \"times of plenty\"","Enjoying a feast","Showering friends or family with gifts"],"shadow":["Spending all of your money on extravagant gifts and possessions","Trying too hard to impress others with your wealth or physique","Giving an inappropriately expensive gift as a means of currying favor","Obsessing on matters of weight, health, or finance","Always asking, \"What's in it for me?\""],"elem":null,"aff":"\"I keep physical and financial matters in perspective.\"","q":["How much stuff do I really need?","How do I feel about wealth and abundance? How do I define these terms?","How might shedding some possessions open room for growth?"],"img":"images/rws_tarot/Pents10.jpg"},
+    {"name":"Page of Pentacles","num":"11","arcana":"Minor Arcana","kw":["practicality","prosperity","learning","growth","adolescence"],"light":["Learning the value of a dollar","Starting a savings plan","Taking the first steps toward getting out of debt","Learning new physical tasks","Discovering your sexuality","Launching a diet, a weight-lifting program, or a health-related effort","Learning by doing"],"shadow":["Trying to appear healthier or wealthier than you really are","Spending money carelessly","Living strictly for today, with no thought of tomorrow","Possessing immature attitudes toward sex and sexuality","Using wealth or beauty as an excuse for not having to learn and grow"],"elem":"Earth of Earth.","aff":"\"I am physically and financially responsible.\"","q":["How can you get more financial or sexual experience without risking your livelihood or health?","How might hands-on learning play a role in your situation?","What's the most practical choice you could make?"],"img":"images/rws_tarot/Pents11.jpg"},
+    {"name":"Knight of Pentacles","num":"12","arcana":"Minor Arcana","kw":["caution","focus","realism","invention"],"light":["Spending money wisely","Saving for a rainy day","Paying close attention to physical or financial details","Knowing where every dollar goes","Having safe sex","Preferring facts to \"good feelings\"","Finding creative ways to \"make do\" with resources on hand","Completing a new invention"],"shadow":["Throwing caution to the four winds","Spending without regard for consequence","Spending on luxury when necessities are lacking","Escaping stress by spending money","Obsessing on tiny physical or financial details","Perpetually chasing after some new bauble","Copying another's work and claiming it as your own"],"elem":"Air of Earth.","aff":"\"I temper my actions with cautious optimism.\"","q":["What's the difference between caution and fear?","How can I evaluate the practicality of my own ideas and methods?","How realistic are my goals?"],"img":"images/rws_tarot/Pents12.jpg"},
+    {"name":"Queen of Pentacles","num":"13","arcana":"Minor Arcana","kw":["luxury","comfort","resourcefulness","generosity","prosperity"],"light":["Appreciating fine food, fine wine, beautiful art, beautiful bodies, or any of the better things in life","Reveling in healthy sexuality","Treating yourself","Splurging on the occasional \"nice to have\" item","Rewarding someone with compensation above and beyond expectations","Having it all"],"shadow":["Indulging in gluttony or greediness","Becoming insatiable","Blunting the impact of treats by indulging in them too often","Providing physical comfort without providing for emotional needs","Allowing a feeling of entitlement to distort your gratitude for what you're given"],"elem":"Water of Earth.","aff":"\"I relish the best this world has to offer.\"","q":["How do I define luxury?","To what extent am I capable of reveling in sensual pleasure?","What would I have to give up in order to \"have it all?\""],"img":"images/rws_tarot/Pents13.jpg"},
+    {"name":"King of Pentacles","num":"14","arcana":"Minor Arcana","kw":["stability","dependability","confidence","intervention"],"light":["Becoming debt-free","Having more than enough to get by","Making contributions to a savings plan","Taking a new job with an eye toward advancing your career","Buying life or health insurance","Being confident in the bedroom","Taking on the role of enforcer when called upon to do so"],"shadow":["Becoming so conservative you resist all change on principle alone","Ignoring innovations in the name of preserving tradition","Being smug or cocky","Becoming ruthlessly dedicated to profit or pleasure","Being sexually selfish","Bossing others around, especially when you're not empowered to do so"],"elem":"Fire of Earth.","aff":"\"I embody confidence and fairness.\"","q":["How can you handle expenses with greater confidence and maturity?","How dependable are you? How dependable would others say you are?","To what extent is a conservative viewpoint valuable? At what point does it become more of a burden than a blessing?"],"img":"images/rws_tarot/Pents14.jpg"},
+    {"name":"Ace of Cups","num":"1","arcana":"Minor Arcana","kw":["intuition","spirituality","affection","motivation"],"light":["Trusting your feelings","Opening yourself to spirit","Accepting and returning affection","Getting in touch with what motivates you","Taking advantage of an opportunity to express love to others","Listening to the still, small voice"],"shadow":["Hiding your feelings","Spurning an opportunity to love or be loved","Numbing yourself to spiritual yearnings","Rejecting the counsel of your heart","Becoming a puppet of your own emotions","Indulging in hysteria or obsession"],"elem":null,"aff":"\"I listen to the counsel of my heart.\"","q":["What am I feeling right now?","How would I go about opening myself to spiritual guidance?","What motivates me the most - pleasure or pain? Why?"],"img":"images/rws_tarot/Cups01.jpg"},
+    {"name":"Two of Cups","num":"2","arcana":"Minor Arcana","kw":["union","attraction","combination","affection"],"light":["Being drawn to someone","Longing for someone or something","Acting on your desires","Discovering a feeling is mutual","Doing what makes you feel good","Merging","Healing broken ties","Admitting two people feel differently about each other and moving on"],"shadow":["Burning bridges","Becoming caught up in unhealthy codependency","Shutting out anyone but your chosen few","Obsessing on someone who does not return your affections","Despairing over finding \"The One\"","Deceiving yourself about your true orientation"],"elem":null,"aff":"\"I am attuned to what my heart truly desires.\"","q":["How can I make sure that what I'm feeling is mutual?\",\"When was the last time I felt \"in love\" with someone or something?","What do you need in order to feel emotionally stable?"],"img":"images/rws_tarot/Cups02.jpg"},
+    {"name":"Three of Cups","num":"3","arcana":"Minor Arcana","kw":["celebration","expression","community","friendliness"],"light":["Celebrating your feelings or connections with others","Expressing joy through song, dance, or physical affection","Working together with others who share your feelings","Performing acts of service as a way of saying, \"I love you\"","Embracing unconventional romantic arrangements"],"shadow":["Mistaking giddiness for true affection","Being dominated by manic emotions","Expecting everyone to always feel the same way you do","Demanding unreasonable support from friends or family","Partying to a dangerous or unhealthy extent"],"elem":null,"aff":"\"I allow my actions to reflect my true emotions.\"","q":["What's worth celebrating in my life?","How can I demonstrate my feelings in appropriate ways?","What can I do to show my partner how I really feel?"],"img":"images/rws_tarot/Cups03.jpg"},
+    {"name":"Four of Cups","num":"4","arcana":"Minor Arcana","kw":["boredom","listlessness","lethargy","stability","ingratitude"],"light":["Maintaining your emotional stability","Refusing to give in to overwhelming emotions","Appreciating what you have and refusing to take it for granted","Seeing the value of long-term commitments"],"shadow":["Being bored","Daydreaming at the expense of your work","Refusing to be engaged by opportunity","Taking people and relationships for granted","Ignoring romantic or spiritual opportunities","Spurning inspiration","Feeling everything should stay \"just like it is\""],"elem":null,"aff":"\"I appreciate what I've been given.\"","q":["How can I use this \"downtime\" to my best advantage?","How can I show my partner that I don't take him or her for granted?","To what extent is my mood blinding me to new opportunities?"],"img":"images/rws_tarot/Cups04.jpg"},
+    {"name":"Five of Cups","num":"5","arcana":"Minor Arcana","kw":["loss","despair","re-evaluation","regret","uncertainty","repentance"],"light":["Acknowledging loss and moving on","Focusing on how the glass remains \"half-full\"","Finding the silver lining in a dark cloud","Recognizing that loss is a natural part of life","Embracing healthy grief","Learning lessons from harsh consequences"],"shadow":["Wallowing in unhealthy grief or self-pity","Refusing to move on and let go","Clinging to the past","Obsessing on past lives and past loves","Failing to live in the present","Beating yourself up over past mistakes","Allowing fear of failure to limit your efforts"],"elem":null,"aff":"\"I learn from my losses and move on.\"","q":["How do I tend to deal with loss?","What life lesson might I be learning now?","How can I shift my attention from the past to the future?"],"img":"images/rws_tarot/Cups05.jpg"},
+    {"name":"Six of Cups","num":"6","arcana":"Minor Arcana","kw":["charity","sharing","sacrifice","cooperation","fairness"],"light":["Donating your time and talents to others","Taking satisfaction in knowing how your efforts will aid others","Creating a \"win-win\" scenario","Giving even when you know repayment is not possible","Being motivated to do a good deed"],"shadow":["Linking your sense of self-worth to the appraisals of others","Striving to appear more needy than you really are","Taking undeserved or unmerited charity","Bragging about your charitable efforts","Profiteering in times of distress","Refusing to share a burden"],"elem":null,"aff":"\"I freely give myself to others, expecting nothing in return.\"","q":["What gifts do I possess? How freely do I give them?","How can I practice unconditional giving?","How would things change if I became a more charitable person?"],"img":"images/rws_tarot/Cups06.jpg"},
+    {"name":"Seven of Cups","num":"7","arcana":"Minor Arcana","kw":["imagination","dreams","illusions","goals"],"light":["Motivating yourself with images of future success","Using visualization to encourage progress","Taking an imaginative or creative approach to problem solving","Making dreams come true","Gleaning insight from personal visions"],"shadow":["Obsessing on imaginary fears or uncertain consequences","Giving in to emotional or political terrorism","Spending more time dreaming than working","Failing to envision the possible repercussions of your choices","Being controlled by fear"],"elem":null,"aff":"\"I use inner vision as a tool for growth.\"","q":["What do you want most? What do you fear most? How are these related?","How is your imagination working for you? Against you?","How might a clearer personal vision help you choose a single cup from the many available?"],"img":"images/rws_tarot/Cups07.jpg"},
+    {"name":"Eight of Cups","num":"8","arcana":"Minor Arcana","kw":["longing","dissatisfaction","quest","departure","withdrawal"],"light":["Wanting something better","Blazing your own trail","Realizing there must be more to life","Leaving an unhealthy situation behind","Starting your own business","Going on a retreat","Seeking the \"still, small voice\""],"shadow":["Being implacable","Finding fault","Nitpicking","Refusing to settle down","Running away from problems or confrontations","Saying, \"It's my way or the highway!\"","Harping on past mistakes and disappointments","Threatening to quit as a strategy to get your way"],"elem":null,"aff":"\"I am always open to opportunities for growth.\"","q":["What do I need to leave behind once and for all?","If I left in search of \"more,\" what would I be looking for, exactly?","How might a retreat enhance my perspective?"],"img":"images/rws_tarot/Cups08.jpg"},
+    {"name":"Nine of Cups","num":"9","arcana":"Minor Arcana","kw":["satisfaction","sensuality","luxury","pleasure"],"light":["Being delighted with your own achievements","Recognizing your own talents and abilities","Reveling in the good things life has to offer","Indulging yourself","Relaxing and unwinding","Having everything you need in order to feel complete"],"shadow":["Being smug","Satisfying yourself at the expense of others","Being selfish","Over-indulging","Avoiding work that needs to be done","Claiming achievements or skills you do not possess","Never being satisfied, no matter how much you have"],"elem":null,"aff":"\"I have everything I need to be happy.\"","q":["What is true happiness?","If I could have anything, what would I have?","What is my attitude toward luxury? Do I deserve it?"],"img":"images/rws_tarot/Cups09.jpg"},
+    {"name":"Ten of Cups","num":"10","arcana":"Minor Arcana","kw":["joy","fulfillment","overwhelming emotion","giddiness"],"light":["Having more than you ever dreamed","Being deeply thankful for all you've been given","Recognizing the Hand of God in the gifts the Universe brings your way","Experiencing transcendent joy","Achieving domestic bliss"],"shadow":["Comparing your achievements or relationships to unrealistic fantasy standards","Experiencing emotions so intense they blunt your ability to cope with reality","Feeling overwhelmed","Envying the achievements and happiness of others"],"elem":null,"aff":"\"I take time to appreciate what I've been given.\"","q":["Who gets to define what \"joy\" consists of?","What course of action is available when you feel overwhelmed?","How might vows or promises play a role in achieving a greater level of joy in your life?"],"img":"images/rws_tarot/Cups10.jpg"},
+    {"name":"Page of Cups","num":"11","arcana":"Minor Arcana","kw":["enthusiasm","first impressions","romanticism","superficiality"],"light":["Showing your emotions freely","Throwing yourself into romance","Nursing a secret crush","Indulging in romantic fantasy","Starting a new relationship","Recalling your first love","Experiencing love for the first time","Converting to a new religion"],"shadow":["Mistaking a crush for true love","Reading romantic intention into innocent action","Frantically trying to impress others","Indulging in overly-sweet sentimentality","Pretending to more romantic or spiritual experience than you possess"],"elem":"Earth of Water.","aff":"\"I am ready to embrace love and Spirit.\"","q":["How worried are you that others will see you as foolish or inexperienced?","To what extent can you be honest about your lack of experience in love and faith?","How can you maintain enthusiasm over time?"],"img":"images/rws_tarot/Cups11.jpg"},
+    {"name":"Knight of Cups","num":"12","arcana":"Minor Arcana","kw":["fervor","zeal","moodiness","illumination"],"light":["Being deeply committed to a cause","Giving in to strong emotions, from excitement to depression","Acting on intuition alone","Solving problems intuitively","Believing in and basing decisions on ideals instead of realities","Bringing intuition or passion to the table"],"shadow":["Becoming a fanatic","Rejecting information that suggests your intuitions are misguided","Allowing your emotions to control you","Giving in to jealousy, confrontation, and peer pressure","Hiding or ignoring intuitive insights"],"elem":"Air of Water.","aff":"\"I translate my passions into actions.\"","q":["How prone to emotional extremes are you?","What's the difference in driving passion and blind zeal?","How can you inspire others without inciting a riot?"],"img":"images/rws_tarot/Cups12.jpg"},
+    {"name":"Queen of Cups","num":"13","arcana":"Minor Arcana","kw":["insightfulness","spirituality","compassion","empathy","instinct"],"light":["Allowing yourself to be moved by the plight of others","Feeling strong emotions","Possessing unusual sympathy or empathy","Trusting your feelings to guide you","Calling on psychic abilities","Achieving unity with Spirit"],"shadow":["Becoming so caught up in matters of Spirit, you become detached from the world","Allowing empathy to disable you (instead of inspire action)","Using psychic abilities to wield covert influence","Wallowing in emotionalism, sentiment, or self-pity"],"elem":"Water of Water.","aff":"\"I choose to be enabled, not disabled, by my strong emotions.\"","q":["How do I handle strong emotions?","To what extent am I a victim of my own feelings?","How can I move from reflection to action?"],"img":"images/rws_tarot/Cups13.jpg"},
+    {"name":"King of Cups","num":"14","arcana":"Minor Arcana","kw":["wisdom","diplomacy","restraint","composure"],"light":["Keeping a stiff upper lip","Being brave and clear in the face of adverse circumstances","Sharing experience as a way of comforting others","Making fair and empathetic decisions","Honoring the spirit, not just the letter, of the law"],"shadow":["Allowing yourself to become rigid and unemotional","Making unfair decisions based on a hidden agenda","Making decisions without regard for their emotional impact on others","Abusing spiritual authority","Using emotional or spiritual leverage to exercise unhealthy control over others"],"elem":"Fire of Water.","aff":"\"I strive to be stable and fair-minded.\"","q":["What wise person could be consulted for good advice?","How can I make sure I'm being as objective and fair as possible?","To what extent am I capable of keeping a \"stiff upper lip?\""],"img":"images/rws_tarot/Cups14.jpg"},
+    {"name":"Ace of Swords","num":"1","arcana":"Minor Arcana","kw":["logic","objectivity","intellect","choice"],"light":["Making objective decisions","Applying logic","Reasoning your way out of a difficult situation","Solving puzzles","Thinking things through","Emphasizing the facts","Clearing your mind","Seeking clarity"],"shadow":["Applying ruthless or twisted logic","Gloating over your own superior intellect","Using quick thinking to deceive or confuse others","Confusing snap judgments with quick thinking","Making decisions without thinking through consequences"],"elem":null,"aff":"\"I take the time to think things through.\"","q":["If I made my decision purely based on reason and logic, what would my decision be?","What do I think about my own problem-solving ability?","Who can supply me with the pure and simple facts?"],"img":"images/rws_tarot/Swords01.jpg"},
+    {"name":"Two of Swords","num":"2","arcana":"Minor Arcana","kw":["denial","debate","impasse","truce"],"light":["Refusing to make a decision without getting the facts","Exploring both sides of an argument","Arguing passionately for what you believe in","Weighing the issues","Encouraging the open exchange of ideas","Discussing political or religious issues without getting \"hot under the collar\""],"shadow":["Rejecting evidence that conflicts with dearly-held beliefs","Arguing with others just for the sake of doing so","Nit-picking","Putting off a decision because you're afraid to face the consequences","Preventing others from getting the information they need to make good decisions"],"elem":null,"aff":"\"I strive to see all sides of every issue.\"","q":["What information do I need to get past this impasse?","How can I get past being defensive and see the facts?","What viewpoints, other than my own, play a role in this situation?"],"img":"images/rws_tarot/Swords02.jpg"},
+    {"name":"Three of Swords","num":"3","arcana":"Minor Arcana","kw":["variance","difference","dissatisfaction","heartache","rejection"],"light":["Being brave enough to see things as they really are","Exercising your critical eye","Being your own best critic","Acknowledging that things don't always turn out as planned","Moving past heartbreak to embrace a painful truth"],"shadow":["Wallowing in despair","Allowing yourself to be completely crushed by the thoughts, words, or deeds of another","Judging yourself too harshly","Holding yourself to an unrealistic standard of excellence","Wearing your heart on your sleeve while carrying a chip on your shoulder"],"elem":null,"aff":"\"I learn from failures and setbacks.\"","q":["How can I get past my depression?","To what extent are my emotions a matter of choice?","How can I learn from the mistakes of the past?"],"img":"images/rws_tarot/Swords03.jpg"},
+    {"name":"Four of Swords","num":"4","arcana":"Minor Arcana","kw":["meditation","contemplation","perspective","mindset"],"light":["Thinking over your plans before putting them into action","Pausing to meditate or clear your mind","Taking time to understand someone or something before criticizing it","Resting","Occupying your thoughts with a healthy distraction"],"shadow":["Failing to think things through","Mistaking procrastination for thoughtfulness","Adopting a point of view and refusing to reconsider your conclusions, even when presented with refuting evidence","Allowing chaos and whimsy to dominate your thoughts"],"elem":null,"aff":"\"I think before taking action.\"","q":["How long has it been since you deliberately took a \"time out?\"","How difficult is it for you to meditate?","What would happen if you simply refused to make a decision today?"],"img":"images/rws_tarot/Swords04.jpg"},
+    {"name":"Five of Swords","num":"5","arcana":"Minor Arcana","kw":["selfishness","hostility","irrationality","self-preservation"],"light":["Acting in your own best interest","Choosing to stand up for yourself","Not backing down from disagreement and discord","Taking a stand","Refusing to go along with an unethical plan","Knowing when to bend the rules"],"shadow":["Taking advantage of others","Intimidating others","Acting in an unethical manner","Picking fights","Using words to goad others into violence and irrationality","Ignoring rules you've agreed to abide by","Looking out for yourself while allowing harm to come to others","Gloating over victory"],"elem":null,"aff":"\"Even as I care for myself, I am mindful of the needs of others.\"","q":["How do I behave when I win? What does that say about me?","How can I do what's necessary without making others feel defeated?","What's the difference between selfish action and acting in my own best interest?"],"img":"images/rws_tarot/Swords05.jpg"},
+    {"name":"Six of Swords","num":"6","arcana":"Minor Arcana","kw":["adaptation","adjustments","science","travel"],"light":["Making the best of a bad situation","Recovering from defeat","Resetting expectations","Making allowances for unexpected circumstances","Helping others who find themselves in dire circumstances","Changing the way you see the world","Broadening your perspective through study or travel"],"shadow":["Refusing to accept that things have changed","Playing the victim","Rejecting the idea that your actions have consequences","Applying scientific criteria to matters of faith, or confusing faith with science","Believing the whole world should be like your small corner of it"],"elem":null,"aff":"\"I keep an open mind.\"","q":["What assumptions govern my thinking?","How willing am I to lend aid to others? To request it when I need it?","How prepared am I to deal with change? With unexpected outcomes?"],"img":"images/rws_tarot/Swords06.jpg"},
+    {"name":"Seven of Swords","num":"7","arcana":"Minor Arcana","kw":["dishonesty","presumption","sneakiness","assumptions"],"light":["Refusing to do something dishonest, even when there's no chance of ever being caught","Handling a difficult situation with finesse","Pointing out assumptions","Acting ethically in public and in private","Living a life that is beyond reproach"],"shadow":["Stealing or lying","Doing whatever you can get away with, simply because you can","Looking for a way around consequences","Justifying wicked behavior by focusing on the wickedness of others","Failing to examine your own motives and prejudices"],"elem":null,"aff":"\"I hold myself to the highest ethical standards.\"","q":["What assumptions am I making?","How well-defined is my sense of ethics?","How should I respond when I know others are breaking the rules?"],"img":"images/rws_tarot/Swords07.jpg"},
+    {"name":"Eight of Swords","num":"8","arcana":"Minor Arcana","kw":["restriction","limitation","confinement","helplessness"],"light":["Honoring limits","Respecting the rules","Deciding to go on a diet for your health's sake","Recognizing you cannot always be in control","Identifying obstacles to further progress","Refusing to think about unhealthy or unethical options","Asking for assistance"],"shadow":["Feeling trapped","Being lost in a maze of rules and regulations","Giving in to despair","Playing the victim","Allowing others to dictate what you can and cannot do","Being rendered helpless","Having very few options","Failing to look for a way out"],"elem":null,"aff":"\"I know my own limits.\"","q":["Who's empowered to cut through the red tape?","What, exactly, are the obstacles? What resources, exactly, are needed to move them?","To what extent is your powerlessness a matter of attitude?"],"img":"images/rws_tarot/Swords08.jpg"},
+    {"name":"Nine of Swords","num":"9","arcana":"Minor Arcana","kw":["remorse","worry","distraught","conclusion"],"light":["Refusing to worry about what you cannot control","Rejecting anxiety","Judging your own performance with kindness and gentleness","Using meditation to quiet a troubled mind","Confronting nightmares and fears","Drawing a conclusion and putting an issue out of your mind"],"shadow":["Torturing yourself with regrets","Second-guessing your every move","Beating yourself up for your mistakes","Depression","Obsessing on errors and overlooked details","Refusing to handle stress in healthy ways","Ruining your ability to appreciate the present by dwelling on the past","Debating irreversible decisions"],"elem":null,"aff":"\"I do not worry about what I cannot control.\"","q":["What role does worry play in your current situation?","To what other ends might you devote the energy you're giving to anxiety?","How can you know when it's time to stop thinking and start acting?"],"img":"images/rws_tarot/Swords09.jpg"},
+    {"name":"Ten of Swords","num":"10","arcana":"Minor Arcana","kw":["exhaustion","ruin","disaster","stamina","obsession"],"light":["Seeing the signs that you've reached your limits","Paying attention to what your body is trying to tell you","Giving in to the need for rest and renewal","Acknowledging that you've hit bottom","Committing to a turnaround","Knowing the worst is over"],"shadow":["Accepting defeat prematurely","Driving yourself to total exhaustion, especially mentally","Experiencing a mental breakdown","Obsessing on a problem to the breaking point","Giving up","Refusing to move from thought to action","Deeply unhealthy thoughts"],"elem":null,"aff":"\"When my limits are exceeded, I take action on my own behalf.\"","q":["What are the signs that the time for debate is over?","How can you tell when interest has given way to obsession?","When your own limits are reached, where can you turn for aid?"],"img":"images/rws_tarot/Swords10.jpg"},
+    {"name":"Page of Swords","num":"11","arcana":"Minor Arcana","kw":["student","apprentice","scholarship","information"],"light":["Pursuing a course of study","Asking good questions","Investing time in study and practice","Doing research","Making a habit of learning new things","Starting an investigation","Outlining what you need to know","Finding a mentor or teacher"],"shadow":["Pretending to knowledge or sophistication you do not possess","Cheating on an exam","Feigning interest as a way of gaining favor","Considering only the evidence that supports conclusions you've already drawn","Rejecting the wise counsel of experienced teachers"],"elem":"Earth of Air.","aff":"\"I am ready to make good decisions.\"","q":["How comfortable are you with revealing your own ignorance?","What are the marks of a good student?","To what extent are you open to new information?"],"img":"images/rws_tarot/Swords11.jpg"},
+    {"name":"Knight of Swords","num":"12","arcana":"Minor Arcana","kw":["bluntness","intelligence","incisiveness","investigation"],"light":["Speaking your mind","Making your opinions known","Offering constructive criticism","Sharing your knowledge","Making insightful observations","Pinpointing the problem","Clarifying what others have said","Giving clear direction to others","Uncovering the truth"],"shadow":["Stating your opinions as fact","Picking fights","Starting arguments","Using clever insults to undermine the confidence of others","Tossing reason out the window","Speaking without taking the feelings of others into account","Going on a witch hunt","Distorting evidence"],"elem":"Air of Air.","aff":"\"I temper my insights with tact.\"","q":["What do I really need to know?","To what extent have I investigated the facts behind my situation?","How can I share what I know without alienating others?"],"img":"images/rws_tarot/Swords12.jpg"},
+    {"name":"Queen of Swords","num":"13","arcana":"Minor Arcana","kw":["grace","skill","wit","charm","aptitude"],"light":["Exercising tact or using diplomacy","Defusing a tense situation","Knowing what to say and how to say it","Making others feel comfortable and confident","Bringing out the best in everyone","Having a way with words","Telling jokes","Possessing a knack for music, math, art, or science"],"shadow":["Knowing exactly what to say to destroy another person","Withholding critical information","Using a barbed tongue to upset others","Employing sarcasm","Mimicking others unkindly","Making light of the less fortunate","Being disrespectful","Failing to use the talent you've been given"],"elem":"Water of Air.","aff":"\"I make the truth easier to hear.\"","q":["What do I have a knack for? How might my special gift prove useful now?","To what extent am I capable of saying what needs to be said?","What is the best possible way to say what I want to say?"],"img":"images/rws_tarot/Swords13.jpg"},
+    {"name":"King of Swords","num":"14","arcana":"Minor Arcana","kw":["genius","expertise","decision","verdict"],"light":["Expressing yourself with firmness and authority","Rendering a final decision","Consulting an expert","Calling in advisors and consultants","Coming to a final conclusion","Reaching a beneficial agreement based on sound information"],"shadow":["Insisting on having the last word","Flaunting your intellectual capability","Talking \"over the heads\" of others","Waffling on an important decision","Constantly changing your mind","Refusing to make choices that are in your own best interest","Wishing in vain you could take back what's been said"],"elem":"Fire of Air.","aff":"\"My word is my bond.\"","q":["What would your decision be if you had to render a binding verdict right now?","How comfortable are you saying exactly what you mean? How often do you temper what you have to say for fear of offending others?","If you were to ask others, \"What's my area of expertise?\" what would they say?"],"img":"images/rws_tarot/Swords14.jpg"}
+  ]
+};
+
+/* Seven upright cards, in reading order from the bottom left to the bottom right. */
+const SLOTS = [
+  { id:"s-past",      label:"The Past",                 pos:1 },
+  { id:"s-present",   label:"The Present",              pos:2 },
+  { id:"s-future",    label:"The Near Future",          pos:3 },
+  { id:"s-you",       label:"The Heart of the Matter",  pos:4 },
+  { id:"s-setting",   label:"The Influence of Others",  pos:5 },
+  { id:"s-obstacles", label:"Hopes and Fears",          pos:6 },
+  { id:"s-outcome",   label:"The Outcome",              pos:7 },
+];
+
+const $ = id => document.getElementById(id);
+const spread = new Map();
+const revealed = new Set();
+
+/* Draw uniformly from [0, size). Discard the incomplete group at the top
+   of the 32-bit range so the remainder gives every index the same chance. */
+function randomBelow(size){
+  const word = new Uint32Array(1);
+  const range = 2 ** 32;
+  const limit = range - (range % size);
+  do {
+    crypto.getRandomValues(word);
+  } while (word[0] >= limit);
+  return word[0] % size;
+}
+
+/* Partial Fisher–Yates. Each deal starts with all 78 cards. */
+function drawSeven(){
+  const deck = DATA.cards.slice();
+  for (let i = 0; i < SLOTS.length; i++) {
+    const j = i + randomBelow(deck.length - i);
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  return deck.slice(0, SLOTS.length);
+}
+
+function makeSlots(){
+  for (const slot of SLOTS) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "slot";
+    btn.id = slot.id;
+    const img = new Image();
+    img.alt = "";
+    btn.append(img);
+    const label = document.createElement("span");
+    label.className = "label";
+    label.id = slot.id.replace("s-", "l-");
+    label.textContent = slot.pos + " · " + slot.label;
+    btn.addEventListener("click", () => {
+      if (revealed.has(slot)) openCard(slot);
+      else reveal(slot);
+    });
+    $("horseshoe").append(btn, label);
+  }
+}
+
+let shuffleTimer;
+function deal(){
+  const cards = drawSeven();
+  revealed.clear();
+  $("cta").hidden = true;
+  $("query").value = "";
+  $("promptText").textContent = "";
+  $("revealBtn").disabled = false;
+  SLOTS.forEach((slot,i) => {
+    spread.set(slot,cards[i]);
+    const btn = $(slot.id);
+    btn.classList.remove("revealed");
+    btn.setAttribute("aria-label","Reveal " + slot.pos + " · " + slot.label);
+    const img = btn.firstElementChild;
+    img.src = DATA.back;
+    img.alt = "Card face down";
+    img.removeAttribute("title");
+  });
+  $("status").textContent = "Seven cards face down. Reveal one card or all seven.";
+}
+
+function reveal(slot){
+  if (revealed.has(slot)) return;
+  const card = spread.get(slot);
+  const btn = $(slot.id);
+  const img = btn.firstElementChild;
+  img.src = card.img;
+  img.alt = card.name;
+  img.title = card.name;
+  btn.classList.add("revealed");
+  btn.setAttribute("aria-label",slot.pos + " · " + slot.label + " · " + card.name + ". View card details.");
+  revealed.add(slot);
+  $("status").textContent = slot.label + ", " + card.name + ". " + revealed.size + " of 7 revealed.";
+  if (revealed.size === SLOTS.length) {
+    $("revealBtn").disabled = true;
+    $("cta").hidden = false;
+    $("status").textContent = "All seven cards revealed. Get your reading opens Google Search in a new tab.";
+    const rect = $("cta").getBoundingClientRect();
+    if (rect.bottom > window.innerHeight) {
+      $("cta").scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+    }
+  }
+}
+
+/* Keep the tested wording exactly. Only the names depend on the draw. */
+const INTRO = "Give me a traditional seven-card Tarot Horseshoe reading using the following cards I have already drawn. Provide text only without images or illustrations. Begin with an overall interpretation connecting all seven cards, then interpret each position individually. Write in warm thoughtful conversational prose.";
+function searchText(){
+  const positions = SLOTS.map(slot =>
+    slot.pos + " " + slot.label + " - " + spread.get(slot).name + "."
+  ).join(" ");
+  const question = $("question").value.trim().replace(/[\r\n]+/g, " ");
+  return INTRO + " " + positions + (question ? " My question: " + question : "");
+}
+
+/* A normal, user-initiated GET keeps the original tab and spread intact.
+   Submit only the single q parameter, never the deck title or artwork. */
+$("cta").addEventListener("submit", event => {
+  if (revealed.size !== SLOTS.length) {
+    event.preventDefault();
+    return;
+  }
+  $("query").value = searchText();
+});
+
+function fillList(id, entries){
+  $(id).replaceChildren(...entries.map(text => {
+    const li = document.createElement("li");
+    li.textContent = text;
+    return li;
+  }));
+}
+
+function openCard(slot){
+  const c = spread.get(slot);
+  $("mImg").src = c.img;
+  $("mImg").alt = c.name;
+  $("mPosition").textContent = slot.pos + " · " + slot.label;
+  $("mName").textContent = c.name;
+  $("mNum").textContent = c.arcana + " · " + c.num;
+  $("mKw").textContent = c.kw.join(" · ");
+  $("mElemWrap").hidden = !c.elem;
+  $("mElem").textContent = c.elem || "";
+  $("mAffWrap").hidden = !c.aff;
+  $("mAff").textContent = c.aff || "";
+  fillList("mLight", c.light);
+  fillList("mShadow", c.shadow);
+  $("mQWrap").hidden = !c.q?.length;
+  fillList("mQ", c.q || []);
+  $("modal").showModal();
+  $("modal").scrollTop = 0;
+}
+
+$("promptBtn").addEventListener("click", () => {
+  $("promptText").textContent = searchText();
+  $("copyStatus").textContent = "";
+  $("promptModal").showModal();
+  $("promptModal").scrollTop = 0;
+});
+$("promptCopy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("promptText").textContent);
+    $("copyStatus").textContent = "Copied";
+  } catch {
+    const r = document.createRange();
+    r.selectNodeContents($("promptText"));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(r);
+    $("copyStatus").textContent = "Text selected. Choose Copy.";
+  }
+});
+
+for (const dialog of document.querySelectorAll("dialog")) {
+  dialog.querySelector(".x").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => {
+    if (e.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) dialog.close();
+  });
+}
+
+/* Decorative motion only. These random offsets do not affect the deal. */
+const SPRITES = [
+  { w:15, svg:'<path d="M7 20 L17 5" stroke="#8a5a33" stroke-width="2.4" stroke-linecap="round"/><path d="M17 5 L19 7 M17 5 L14.5 4.5" stroke="#a97648" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="5" r="1.5" fill="#c99668"/>' },
+  { w:14, svg:'<path d="M6 5 h12 c0 5.5-2.6 8.5-6 8.5S6 10.5 6 5z" fill="#3aa0c9"/><path d="M8 7.5 q2 1.4 4 0 t4 0" stroke="#9fe8d8" stroke-width="1.2" fill="none" stroke-linecap="round"/><rect x="11" y="13.5" width="2" height="4" rx="1" fill="#2b7fa3"/><path d="M8 19.5 h8" stroke="#2b7fa3" stroke-width="2" stroke-linecap="round"/>' },
+  { w:16, svg:'<path d="M12 21 L12 11" stroke="#2fae8f" stroke-width="1.5" stroke-linecap="round"/><path d="M12 17 L9 15 M12 17 L15 15 M12 14.5 L9.5 12.8 M12 14.5 L14.5 12.8" stroke="#2fae8f" stroke-width="1" stroke-linecap="round"/><ellipse cx="12" cy="7.5" rx="4" ry="5" fill="#1d7f68"/><ellipse cx="12" cy="7.8" rx="2.4" ry="3.1" fill="#0d2b38"/><circle cx="12" cy="8" r="1.2" fill="#9fe8d8"/>' },
+  { w:16, svg:'<path d="M4 17 C8 9 12 18 16 11 C17.5 8.4 19 8 20 8.6" stroke="#d9a441" stroke-width="2.3" fill="none" stroke-linecap="round"/><circle cx="20.2" cy="8.4" r="1.7" fill="#f3d089"/><path d="M20.8 7.2 L22 5.8" stroke="#d9a441" stroke-width="1.4" stroke-linecap="round"/><path d="M10 12.6 L8.6 9.8 L12 10.6 z" fill="#d9a441"/>' }
+];
+function makeSuits(count){
+  const host = $("suits");
+  const w = window.innerWidth, h = window.innerHeight + 80;
+  for(let i = 0; i < count; i++){
+    const t = SPRITES[i % SPRITES.length];
+    const size = t.w * (0.8 + Math.random() * 0.55);
+    const el = document.createElement("span");
+    el.className = "sprite";
+    el.style.left = Math.floor(Math.random() * w) + "px";
+    el.style.top = Math.floor(Math.random() * h) + "px";
+    el.style.setProperty("--d", (14 + Math.random() * 14).toFixed(1) + "s");
+    el.style.setProperty("--dl", (-Math.random() * 28).toFixed(1) + "s");
+    el.style.setProperty("--o", (0.3 + Math.random() * 0.45).toFixed(2));
+    el.style.setProperty("--r", Math.floor(Math.random() * 40 - 20) + "deg");
+    el.innerHTML = '<svg width="' + size.toFixed(0) + '" height="' + size.toFixed(0) + '" viewBox="0 0 24 24" aria-hidden="true">' + t.svg + '</svg>';
+    host.appendChild(el);
+  }
+}
+
+
+$("shuffleBtn").addEventListener("click", () => {
+  deal();
+  clearTimeout(shuffleTimer);
+  $("shuffleBtn").textContent = "Shuffled";
+  shuffleTimer = setTimeout(() => { $("shuffleBtn").textContent = "Shuffle"; }, 900);
+});
+$("revealBtn").addEventListener("click", () => SLOTS.forEach(reveal));
+$("emblem").src = DATA.back;
+makeSuits(66);
+makeSlots();
+deal();
+</script>
 </body>
 </html>
